@@ -6,7 +6,9 @@ import { getAppTheme, type AppLanguage } from './theme/theme';
 
 function App() {
   const [language, setLanguage] = useState<AppLanguage>('en');
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(
+  localStorage.getItem("authenticated") === "true"
+);
 
   const theme = useMemo(() => getAppTheme(language === 'ar' ? 'rtl' : 'ltr'), [language]);
 
@@ -19,8 +21,14 @@ function App() {
             language={language}
             setLanguage={setLanguage}
             isAuthenticated={isAuthenticated}
-            onLogin={() => setIsAuthenticated(true)}
-            onLogout={() => setIsAuthenticated(false)}
+            onLogin={() => {
+  localStorage.setItem("authenticated", "true");
+  setIsAuthenticated(true);
+}}
+            onLogout={() => {
+  localStorage.removeItem("authenticated");
+  setIsAuthenticated(false);
+}}
           />
         </div>
       </BrowserRouter>
