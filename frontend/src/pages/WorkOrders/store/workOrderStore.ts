@@ -18,6 +18,10 @@ type Store = {
     id: number
   ) => void;
 
+  closeWorkOrder: (
+    id: number
+  ) => void;
+
   getWorkOrderById: (
     id: number
   ) => WorkOrder | undefined;
@@ -51,6 +55,22 @@ export const useWorkOrderStore =
           state.workOrders.filter(
             (item) => item.id !== id
           ),
+      })),
+
+    closeWorkOrder: (id) =>
+      set((state) => ({
+        workOrders: state.workOrders.map(
+          (item) =>
+            item.id === id
+              ? {
+                  ...item,
+                  status: "Completed",
+                  completedDate: new Date()
+                    .toISOString()
+                    .substring(0, 10),
+                }
+              : item
+        ),
       })),
 
     getWorkOrderById: (id) =>

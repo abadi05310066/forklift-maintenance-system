@@ -38,9 +38,14 @@ const WorkOrderDetailsPage = () => {
     );
 
   const deleteWorkOrder =
-    useWorkOrderStore(
-      (state) => state.deleteWorkOrder
-    );
+  useWorkOrderStore(
+    (state) => state.deleteWorkOrder
+  );
+
+const closeWorkOrder =
+  useWorkOrderStore(
+    (state) => state.closeWorkOrder
+  );
 
   const workOrder = useWorkOrderStore(
     (state) =>
@@ -137,11 +142,19 @@ const WorkOrderDetailsPage = () => {
             </Button>
 
             <Button
-              color="success"
-              variant="contained"
-            >
-              إغلاق الأمر
-            </Button>
+  color="success"
+  variant="contained"
+  disabled={
+    workOrder.status === "Completed"
+  }
+  onClick={() =>
+    closeWorkOrder(workOrder.id)
+  }
+>
+  {workOrder.status === "Completed"
+    ? "تم الإغلاق"
+    : "إغلاق الأمر"}
+</Button>
           </Stack>
         </Stack>
 
