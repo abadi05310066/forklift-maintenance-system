@@ -96,18 +96,15 @@ const WorkOrdersTable = () => {
       sortable: false,
       renderCell: (params) => (
         <Button
-  variant="contained"
-  size="small"
-  startIcon={<VisibilityIcon />}
-  onClick={() => {
-    console.log("ROW DATA:", params.row);
-    console.log("Navigate To:", `/workorders/${params.row.id}`);
-
-    navigate(`/workorders/${params.row.id}`);
-  }}
->
-  فتح
-</Button>
+          variant="contained"
+          size="small"
+          startIcon={<VisibilityIcon />}
+          onClick={() =>
+            navigate(`/workorders/${params.row.id}`)
+          }
+        >
+          فتح
+        </Button>
       ),
     },
   ];
