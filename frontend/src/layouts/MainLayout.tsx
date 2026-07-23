@@ -1,9 +1,16 @@
-import { useState, type ReactNode } from 'react';
-import { Box, Drawer, useMediaQuery, useTheme } from '@mui/material';
-import { useLocation } from 'react-router-dom';
-import Header from '../components/Header';
-import Sidebar from '../components/Sidebar';
-import type { AppLanguage } from '../theme/theme';
+import { useState, type ReactNode } from "react";
+import {
+  Box,
+  Drawer,
+  Toolbar,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
+import { useLocation } from "react-router-dom";
+
+import Header from "../components/layout/Header/Header";
+import Sidebar from "../components/layout/Sidebar/Sidebar";
+import type { AppLanguage } from "../theme/theme";
 
 type MainLayoutProps = {
   children: ReactNode;
@@ -12,63 +19,123 @@ type MainLayoutProps = {
   onLogout: () => void;
 };
 
-const MainLayout = ({ children, language, setLanguage, onLogout }: MainLayoutProps) => {
+const drawerWidth = 300;
+
+export default function MainLayout({
+  children,
+  language,
+  setLanguage,
+  onLogout,
+}: MainLayoutProps) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
+
   const location = useLocation();
 
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   const handleDrawerToggle = () => {
-    setMobileOpen((open) => !open);
+    setMobileOpen((v) => !v);
   };
 
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
-      <Box sx={{ display: { xs: 'none', md: 'block' }, width: 280, flexShrink: 0 }}>
-        <Sidebar
-          language={language}
-          currentPath={location.pathname}
-          open={mobileOpen}
-          onClose={handleDrawerToggle}
-          onLogout={onLogout}
-        />
-      </Box>
-      {isMobile ? (
-        <Drawer
-          variant="temporary"
-          open={mobileOpen}
-          onClose={handleDrawerToggle}
-          ModalProps={{ keepMounted: true }}
+    <Box
+      sx={{
+        display: "flex",
+        minHeight: "100vh",
+        background:
+          "linear-gradient(180deg,#EEF4FF 0%,#F7F9FC 30%,#FFFFFF 100%)",
+      }}
+    >
+      {!isMobile && (
+        <Box
           sx={{
-            '& .MuiDrawer-paper': {
-              boxSizing: 'border-box',
-              width: 280,
-            },
+            width: drawerWidth,
+            flexShrink: 0,
+            p: 2,
+            pr: 0,
           }}
         >
           <Sidebar
             language={language}
             currentPath={location.pathname}
-            open={mobileOpen}
-            onClose={handleDrawerToggle}
+            open
+            onClose={() => {}}
             onLogout={onLogout}
           />
+        </Box>
+      )}
+
+      {isMobile && (
+        <Drawer
+          open={mobileOpen}
+          onClose={handleDrawerToggle}
+          variant="temporary"
+          ModalProps={{
+            keepMounted: true,
+          }}
+          sx={{
+            "& .MuiDrawer-paper": {
+              width: drawerWidth,
+              border: "none",
+              bgcolor: "transparent",
+              boxShadow: "none",
+            },
+          }}
+        >
+          <Box sx={{ p: 2 }}>
+            <Sidebar
+              language={language}
+              currentPath={location.pathname}
+              open={mobileOpen}
+              onClose={handleDrawerToggle}
+              onLogout={onLogout}
+            />
+          </Box>
         </Drawer>
-      ) : null}
-      <Box component="main" sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+      )}
+
+      <Box
+        component="main"
+        sx={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          minWidth: 0,
+        }}
+      >
         <Header
           language={language}
           setLanguage={setLanguage}
           onMenuClick={handleDrawerToggle}
           onLogout={onLogout}
-          title={language === 'en' ? 'Oscar OMMS' : 'أوسكار OMMS'}
+          title="Oscar OMMS"
         />
-        <Box component="section" sx={{ p: { xs: 2, md: 3 } }}>
-          {children}
+
+        <Toolbar sx={{ minHeight: "84px !important" }} />
+
+        <Box
+          sx={{
+            flex: 1,
+            px: { xs: 2, md: 4 },
+            pb: 4,
+            overflowY: "auto",
+          }}
+        >
+          <Box
+            sx={{
+              minHeight: "100%",
+              borderRadius: 5,
+              bgcolor: "#fff",
+              p: { xs: 2, md: 4 },
+              boxShadow: "0 10px 40px rgba(15,23,42,.08)",
+            }}
+          >
+            {children}
+          </Box>
         </Box>
       </Box>
     </Box>
   );
-};
-
-export default MainLayout;
+}
