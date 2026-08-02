@@ -27,7 +27,7 @@ const WorkOrdersStats = () => {
     {
       title: "مفتوحة",
       value: workOrders.filter(
-        (w) => w.status === "Open"
+        (w) => w.status === "OPEN"
       ).length,
       icon: (
         <PendingActionsIcon
@@ -39,7 +39,7 @@ const WorkOrdersStats = () => {
     {
       title: "تحت التنفيذ",
       value: workOrders.filter(
-        (w) => w.status === "InProgress"
+        (w) => w.status === "IN_PROGRESS"
       ).length,
       icon: (
         <EngineeringIcon
@@ -51,7 +51,7 @@ const WorkOrdersStats = () => {
     {
       title: "مكتملة",
       value: workOrders.filter(
-        (w) => w.status === "Completed"
+        (w) => w.status === "COMPLETED"
       ).length,
       icon: (
         <CheckCircleIcon
@@ -63,15 +63,14 @@ const WorkOrdersStats = () => {
     {
       title: "إجمالي التكلفة",
       value:
-        workOrders
-          .reduce(
-            (sum, w) =>
-              sum +
-              (w.actualCost ||
-                w.estimatedCost),
-            0
-          )
-          .toLocaleString() + " ريال",
+  workOrders
+    .reduce(
+      (sum, w) =>
+        sum +
+        (w.actualCost ?? w.estimatedCost ?? 0),
+      0
+    )
+    .toLocaleString("en-US") + " ريال",
       icon: (
         <PaymentsIcon
           color="secondary"

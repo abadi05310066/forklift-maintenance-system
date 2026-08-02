@@ -1,4 +1,5 @@
 import { Paper } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material";
 import {
   DataGrid,
   type DataGridProps,
@@ -8,11 +9,13 @@ import {
 type BaseDataTableProps = {
   rows: readonly any[];
   columns: GridColDef[];
+  sx?: SxProps<Theme>;
 } & Omit<DataGridProps, "rows" | "columns">;
 
 export default function BaseDataTable({
   rows,
   columns,
+  sx,
   ...props
 }: BaseDataTableProps) {
   return (
@@ -25,6 +28,7 @@ export default function BaseDataTable({
         border: "1px solid",
         borderColor: "divider",
         bgcolor: "background.paper",
+        ...sx,
       }}
     >
       <DataGrid
@@ -45,8 +49,9 @@ export default function BaseDataTable({
           border: 0,
 
           "& .MuiDataGrid-columnHeaders": {
-            bgcolor: "#F8FAFC",
-            borderBottom: "1px solid #E5E7EB",
+            bgcolor: "grey.50",
+            borderBottom: "1px solid",
+            borderColor: "divider",
           },
 
           "& .MuiDataGrid-columnHeaderTitle": {
@@ -55,21 +60,22 @@ export default function BaseDataTable({
           },
 
           "& .MuiDataGrid-cell": {
-            borderColor: "#F1F5F9",
+            borderColor: "divider",
             display: "flex",
             alignItems: "center",
           },
 
           "& .MuiDataGrid-row": {
-            transition: "all .2s ease",
+            transition: "background-color .2s ease",
           },
 
           "& .MuiDataGrid-row:hover": {
-            bgcolor: "#F8FAFC",
+            bgcolor: "action.hover",
           },
 
           "& .MuiDataGrid-footerContainer": {
-            borderTop: "1px solid #E5E7EB",
+            borderTop: "1px solid",
+            borderColor: "divider",
           },
 
           "& .MuiDataGrid-columnSeparator": {
@@ -77,22 +83,13 @@ export default function BaseDataTable({
           },
 
           "& .MuiDataGrid-virtualScroller": {
-            bgcolor: "#FFFFFF",
+            bgcolor: "background.paper",
           },
 
-          "& .MuiDataGrid-cell:focus": {
-            outline: "none",
-          },
-
-          "& .MuiDataGrid-columnHeader:focus": {
-            outline: "none",
-          },
-
-          "& .MuiDataGrid-cell:focus-within": {
-            outline: "none",
-          },
-
-          "& .MuiDataGrid-columnHeader:focus-within": {
+          "& .MuiDataGrid-cell:focus, \
+& .MuiDataGrid-cell:focus-within, \
+& .MuiDataGrid-columnHeader:focus, \
+& .MuiDataGrid-columnHeader:focus-within": {
             outline: "none",
           },
         }}

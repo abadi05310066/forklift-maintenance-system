@@ -85,7 +85,7 @@ const AddMaintenancePlanDialog = ({
       lastExecutionDate: undefined,
 
       nextExecutionDate: undefined,
-
+checklist: [],
       createdDate: new Date()
         .toISOString()
         .substring(0, 10),

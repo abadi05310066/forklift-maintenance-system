@@ -24,7 +24,7 @@ export default function AlertsPanel({
   workOrders,
 }: AlertsPanelProps) {
   const alerts = workOrders
-    .filter((w) => w.status !== "Completed")
+    .filter((w) => w.status !== "COMPLETED")
     .slice(0, 5);
 
   return (
@@ -54,7 +54,7 @@ export default function AlertsPanel({
 
         {alerts.map((order) => {
           const urgent =
-            order.priority === "High";
+  order.priority === "HIGH";
 
           return (
             <Box

@@ -1,4 +1,5 @@
-import { Avatar, Box, Stack, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import logo from "../../../assets/logo/logo.png";
 
 type SidebarHeaderProps = {
   language: "ar" | "en";
@@ -10,59 +11,61 @@ export default function SidebarHeader({
   return (
     <Box
       sx={{
-        p: 2,
+        px: 3,
+        py: 3,
+        textAlign: "center",
       }}
     >
       <Box
+        component="img"
+        src={logo}
+        alt="Oscar Paints"
         sx={{
-          borderRadius: 4,
-          background: "linear-gradient(180deg,#0B2A55 0%, #082040 100%)",
-          color: "#fff",
-          p: 2.5,
-          display: "flex",
-          alignItems: "center",
-          gap: 2,
-          boxShadow: "0 12px 30px rgba(11,42,85,.25)",
+          width: 78,
+          height: 78,
+          mx: "auto",
+          mb: 1.5,
+          objectFit: "contain",
+          filter: "drop-shadow(0 10px 22px rgba(0,0,0,.35))",
+        }}
+      />
+
+      <Typography
+        sx={{
+          fontWeight: 800,
+          fontSize: 20,
+          lineHeight: 1.2,
+          color: "#111827",
         }}
       >
-        <Avatar
-          sx={{
-            width: 56,
-            height: 56,
-            bgcolor: "#fff",
-            color: "#0B2A55",
-            fontWeight: 700,
-            fontSize: 20,
-          }}
-        >
-          OP
-        </Avatar>
+        {language === "ar"
+          ? "مصنع دهانات أوسكار"
+          : "Oscar Paints Factory"}
+      </Typography>
 
-        <Stack spacing={0.3}>
-          <Typography
-            sx={{
-              fontSize: 17,
-              fontWeight: 700,
-              lineHeight: 1.2,
-            }}
-          >
-            {language === "ar"
-              ? "مصنع دهانات أوسكار"
-              : "Oscar Paints Factory"}
-          </Typography>
+      <Typography
+        sx={{
+          mt: .4,
+          color: "#64748B",
+          fontSize: 12,
+          letterSpacing: 1.5,
+          textTransform: "uppercase",
+        }}
+      >
+        OSCAR PAINTS FACTORY
+      </Typography>
 
-          <Typography
-            sx={{
-              fontSize: 13,
-              color: "rgba(255,255,255,.75)",
-            }}
-          >
-            {language === "ar"
-              ? "نظام إدارة التشغيل والصيانة"
-              : "Operations & Maintenance System"}
-          </Typography>
-        </Stack>
-      </Box>
+      <Box
+        sx={{
+          width: 70,
+          height: 3,
+          borderRadius: 20,
+          mx: "auto",
+          mt: 2,
+          background:
+            "linear-gradient(90deg,#6C63FF,#FF9800)",
+        }}
+      />
     </Box>
   );
 }

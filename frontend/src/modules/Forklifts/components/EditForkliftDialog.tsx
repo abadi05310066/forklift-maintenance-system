@@ -16,7 +16,7 @@ type Props = {
   open: boolean;
   forklift: Forklift;
   onClose: () => void;
-  onSave: (forklift: Forklift) => void;
+  onSave: (forklift: Forklift) => Promise<void>;
 };
 
 const EditForkliftDialog = ({
@@ -126,11 +126,16 @@ const EditForkliftDialog = ({
         </Button>
 
         <Button
-          variant="contained"
-          onClick={() => onSave(form)}
-        >
-          حفظ
-        </Button>
+  variant="contained"
+  onClick={async () => {
+    console.log("Save clicked");
+    console.log(form);
+
+    await onSave(form);
+  }}
+>
+  حفظ
+</Button>
       </DialogActions>
     </Dialog>
   );

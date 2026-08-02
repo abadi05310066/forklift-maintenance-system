@@ -14,7 +14,10 @@ loadForklifts: () => Promise<void>;
 
   addForklift: (forklift: Forklift) => void;
 
-  updateForklift: (forklift: Forklift) => void;
+  updateForklift: (
+  id: number,
+  forklift: Partial<Forklift>
+) => Promise<void>;
 
   deleteForklift: (id: number) => Promise<void>;
 
@@ -41,12 +44,21 @@ export const useForkliftStore = create<Store>((set, get) => ({
       forklifts: [...state.forklifts, forklift],
     })),
 
-  updateForklift: (forklift) =>
-    set((state) => ({
-      forklifts: state.forklifts.map((item) =>
-        item.id === forklift.id ? forklift : item
-      ),
-    })),
+  updateForklift: async (id, forklift) => {
+  const updated =
+    await forkliftService.update(
+      id,
+      forklift
+    );
+
+  set((state) => ({
+    forklifts: state.forklifts.map((item) =>
+      item.id === id
+        ? updated
+        : item
+    ),
+  }));
+},
 
   deleteForklift: async (id) => {
   await forkliftService.delete(id);

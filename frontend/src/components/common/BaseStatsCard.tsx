@@ -7,6 +7,7 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material";
 
 import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded";
 import TrendingDownRoundedIcon from "@mui/icons-material/TrendingDownRounded";
@@ -20,6 +21,8 @@ type BaseStatsCardProps = {
   trend?: string;
   progress?: number;
   footer?: string;
+  sx?: SxProps<Theme>;
+  onClick?: () => void;
 };
 
 export default function BaseStatsCard({
@@ -31,10 +34,12 @@ export default function BaseStatsCard({
   trend,
   progress,
   footer,
+  sx,
+  onClick,
 }: BaseStatsCardProps) {
   const theme = useTheme();
 
-  const accent = color || theme.palette.primary.main;
+  const accent = color ?? theme.palette.primary.main;
 
   const isPositive =
     trend !== undefined && !trend.trim().startsWith("-");
@@ -42,19 +47,29 @@ export default function BaseStatsCard({
   return (
     <Paper
       elevation={0}
+      onClick={onClick}
       sx={{
         p: 3,
         height: "100%",
-        borderRadius: 5,
-        border: `1px solid ${theme.palette.divider}`,
+        borderRadius: 6,
+        cursor: onClick ? "pointer" : "default",
+
         background:
-          "linear-gradient(180deg,#FFFFFF 0%,#FCFCFD 100%)",
-        transition: "all .25s ease",
+          "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
+
+        border: "1px solid #E7EBF3",
+
+        boxShadow: "0 12px 30px rgba(15,23,42,.06)",
+
+        transition: "all .30s ease",
 
         "&:hover": {
-          transform: "translateY(-6px)",
-          boxShadow: "0 20px 40px rgba(15,23,42,.08)",
+          transform: "translateY(-8px)",
+          borderColor: `${accent}40`,
+          boxShadow: "0 24px 50px rgba(91,33,182,.12)",
         },
+
+        ...sx,
       }}
     >
       <Stack
@@ -64,10 +79,15 @@ export default function BaseStatsCard({
       >
         <Avatar
           sx={{
-            width: 60,
-            height: 60,
-            bgcolor: `${accent}15`,
+            width: 64,
+            height: 64,
+            borderRadius: 4,
+
+            background: `linear-gradient(135deg,${accent}22 0%,${accent}10 100%)`,
+
             color: accent,
+
+            border: `1px solid ${accent}30`,
 
             "& svg": {
               fontSize: 30,
@@ -84,8 +104,8 @@ export default function BaseStatsCard({
             alignItems="center"
             sx={{
               color: isPositive
-                ? theme.palette.success.main
-                : theme.palette.error.main,
+                ? "success.main"
+                : "error.main",
             }}
           >
             {isPositive ? (
@@ -108,17 +128,23 @@ export default function BaseStatsCard({
         <Typography
           variant="body2"
           color="text.secondary"
+          sx={{
+            fontWeight: 600,
+            letterSpacing: ".3px",
+          }}
         >
           {title}
         </Typography>
 
         <Typography
-          variant="h3"
+          variant="h4"
           sx={{
             mt: 1,
-            fontWeight: 700,
+            fontWeight: 800,
+            fontSize: 34,
             lineHeight: 1.1,
-            letterSpacing: -0.5,
+            letterSpacing: -0.8,
+            color: "#0F172A",
           }}
         >
           {value}
@@ -129,7 +155,7 @@ export default function BaseStatsCard({
             variant="body2"
             color="text.secondary"
             sx={{
-              mt: 0.5,
+              mt: 1,
             }}
           >
             {detail}
@@ -142,13 +168,13 @@ export default function BaseStatsCard({
               variant="determinate"
               value={progress}
               sx={{
-                height: 8,
+                height: 10,
                 borderRadius: 99,
-                backgroundColor: "#EEF2F7",
+                bgcolor: "#EEF2F7",
 
                 "& .MuiLinearProgress-bar": {
                   borderRadius: 99,
-                  backgroundColor: accent,
+                  background: `linear-gradient(90deg,${accent},#F97316)`,
                 },
               }}
             />
@@ -156,13 +182,12 @@ export default function BaseStatsCard({
             <Stack
               direction="row"
               justifyContent="space-between"
-              sx={{
-                mt: 1,
-              }}
+              sx={{ mt: 1 }}
             >
               <Typography
                 variant="caption"
                 color="text.secondary"
+                fontWeight={700}
               >
                 {progress}%
               </Typography>
@@ -171,6 +196,7 @@ export default function BaseStatsCard({
                 <Typography
                   variant="caption"
                   color="text.secondary"
+                  fontWeight={600}
                 >
                   {footer}
                 </Typography>

@@ -7,6 +7,8 @@ import {
   Paper,
   Toolbar,
   Typography,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
@@ -17,6 +19,8 @@ import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import LanguageSwitcher from "../../LanguageSwitcher";
 import type { AppLanguage } from "../../../theme/theme";
 
+import logo from "../../../assets/logo/logo.png";
+
 type HeaderProps = {
   title: string;
   language: AppLanguage;
@@ -26,12 +30,14 @@ type HeaderProps = {
 };
 
 const Header = ({
-  title,
   language,
   setLanguage,
   onMenuClick,
   onLogout,
 }: HeaderProps) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+
   return (
     <AppBar
       position="fixed"
@@ -45,54 +51,102 @@ const Header = ({
     >
       <Toolbar
         sx={{
-          height: 72,
+          minHeight: {
+            xs: 64,
+            md: 72,
+          },
           display: "flex",
-          gap: 2,
+          gap: {
+            xs: 1,
+            md: 2,
+          },
+          px: {
+            xs: 2,
+            md: 3,
+          },
         }}
       >
         {/* Mobile Menu */}
         <IconButton
           onClick={onMenuClick}
           sx={{
-            display: { xs: "flex", md: "none" },
+            display: {
+              xs: "flex",
+              lg: "none",
+            },
           }}
         >
           <MenuRoundedIcon />
         </IconButton>
 
-        {/* Title */}
-        <Box sx={{ minWidth: 220 }}>
-          <Typography
+        {/* Logo + Factory Name */}
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 2,
+            flex: 1,
+            overflow: "hidden",
+          }}
+        >
+          <Box
+            component="img"
+            src={logo}
+            alt="Oscar Paints"
             sx={{
-              fontSize: 22,
-              fontWeight: 700,
+              width: 52,
+              height: 52,
+              objectFit: "contain",
+              filter: "drop-shadow(0 6px 14px rgba(0,0,0,.18))",
+              userSelect: "none",
             }}
-          >
-            {title}
-          </Typography>
+          />
 
-          <Typography
-            variant="body2"
-            color="text.secondary"
-          >
-            {language === "en"
-              ? "Operations Management System"
-              : "نظام إدارة عمليات الصيانة"}
-          </Typography>
+          <Box sx={{ overflow: "hidden" }}>
+            <Typography
+              noWrap
+              sx={{
+                fontWeight: 700,
+                fontSize: {
+                  xs: 18,
+                  md: 21,
+                },
+                lineHeight: 1.15,
+              }}
+            >
+              مصنع دهانات أوسكار
+            </Typography>
+
+            <Typography
+              noWrap
+              sx={{
+                color: "#64748B",
+                fontSize: 13,
+                letterSpacing: 1.2,
+              }}
+            >
+              OSCAR PAINTS FACTORY
+            </Typography>
+          </Box>
         </Box>
 
         {/* Search */}
         <Paper
           elevation={0}
           sx={{
+            display: {
+              xs: "none",
+              md: "flex",
+            },
             flex: 1,
             maxWidth: 500,
-            display: "flex",
             alignItems: "center",
             px: 2,
             height: 46,
             borderRadius: 3,
             bgcolor: "#F5F7FA",
+            border: "1px solid",
+            borderColor: "divider",
           }}
         >
           <SearchRoundedIcon
@@ -102,11 +156,7 @@ const Header = ({
           />
 
           <InputBase
-            placeholder={
-              language === "en"
-                ? "Search..."
-                : "بحث..."
-            }
+            placeholder={language === "en" ? "Search..." : "بحث..."}
             sx={{
               ml: 1,
               flex: 1,
@@ -121,17 +171,24 @@ const Header = ({
         />
 
         {/* Notifications */}
-        <IconButton>
-          <NotificationsNoneRoundedIcon />
-        </IconButton>
+        {!isMobile && (
+          <IconButton>
+            <NotificationsNoneRoundedIcon />
+          </IconButton>
+        )}
 
         {/* User */}
         <Avatar
           sx={{
             bgcolor: "primary.main",
-            width: 38,
-            height: 38,
-            fontSize: 15,
+            width: {
+              xs: 36,
+              md: 40,
+            },
+            height: {
+              xs: 36,
+              md: 40,
+            },
             fontWeight: 700,
           }}
         >
@@ -139,12 +196,14 @@ const Header = ({
         </Avatar>
 
         {/* Logout */}
-        <IconButton
-          color="error"
-          onClick={onLogout}
-        >
-          <LogoutRoundedIcon />
-        </IconButton>
+        {!isMobile && (
+          <IconButton
+            color="error"
+            onClick={onLogout}
+          >
+            <LogoutRoundedIcon />
+          </IconButton>
+        )}
       </Toolbar>
     </AppBar>
   );

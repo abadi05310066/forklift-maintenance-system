@@ -81,16 +81,20 @@ const WorkOrdersToolbar = ({
               جميع الحالات
             </MenuItem>
 
-            <MenuItem value="Open">
+            <MenuItem value="OPEN">
               مفتوح
             </MenuItem>
 
-            <MenuItem value="InProgress">
+            <MenuItem value="IN_PROGRESS">
               قيد التنفيذ
             </MenuItem>
 
-            <MenuItem value="Completed">
+            <MenuItem value="COMPLETED">
               مكتمل
+            </MenuItem>
+
+            <MenuItem value="CANCELLED">
+              ملغي
             </MenuItem>
           </TextField>
         </FormControl>
@@ -110,16 +114,20 @@ const WorkOrdersToolbar = ({
               جميع الأولويات
             </MenuItem>
 
-            <MenuItem value="Low">
+            <MenuItem value="LOW">
               منخفضة
             </MenuItem>
 
-            <MenuItem value="Medium">
+            <MenuItem value="MEDIUM">
               متوسطة
             </MenuItem>
 
-            <MenuItem value="High">
+            <MenuItem value="HIGH">
               عالية
+            </MenuItem>
+
+            <MenuItem value="URGENT">
+              عاجلة
             </MenuItem>
           </TextField>
         </FormControl>

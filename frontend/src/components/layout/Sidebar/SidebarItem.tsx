@@ -25,19 +25,25 @@ export default function SidebarItem({
       selected={active}
       onClick={onClick}
       sx={{
-        height: 54,
+        minHeight: 52,
+        mb: 0.75,
+        px: 2,
         borderRadius: 3,
-        mb: 1,
         position: "relative",
-        transition: "all .2s ease",
+        transition: "all .25s ease",
 
         "&:hover": {
-          bgcolor: "#F4F7FB",
+          bgcolor: active ? "primary.50" : "action.hover",
+          transform: "translateX(2px)",
         },
 
         "&.Mui-selected": {
-          bgcolor: "#E8F1FF",
+          bgcolor: "primary.50",
           color: "primary.main",
+
+          "&:hover": {
+            bgcolor: "primary.100",
+          },
 
           "& .MuiListItemIcon-root": {
             color: "primary.main",
@@ -46,10 +52,12 @@ export default function SidebarItem({
           "&::before": {
             content: '""',
             position: "absolute",
-            left: 0,
+            insetInlineStart: 0,
+            top: "50%",
+            transform: "translateY(-50%)",
             width: 4,
             height: 30,
-            borderRadius: 10,
+            borderRadius: 99,
             bgcolor: "primary.main",
           },
         },
@@ -58,18 +66,20 @@ export default function SidebarItem({
       <ListItemIcon
         sx={{
           minWidth: 42,
-          color: active ? "primary.main" : "#64748B",
+          color: active ? "primary.main" : "text.secondary",
+          transition: "all .25s ease",
         }}
       >
-        <Icon />
+        <Icon fontSize="small" />
       </ListItemIcon>
 
       <ListItemText
         primary={
           <Typography
+            noWrap
             sx={{
+              fontSize: 14,
               fontWeight: active ? 700 : 500,
-              fontSize: 15,
             }}
           >
             {label}
@@ -77,12 +87,17 @@ export default function SidebarItem({
         }
       />
 
-      {active && (
-        <ChevronRightRoundedIcon
-          color="primary"
-          fontSize="small"
-        />
-      )}
+      <ChevronRightRoundedIcon
+        sx={{
+          fontSize: 18,
+          color: active ? "primary.main" : "transparent",
+          opacity: active ? 1 : 0,
+          transform: active
+            ? "translateX(0)"
+            : "translateX(-6px)",
+          transition: "all .25s ease",
+        }}
+      />
     </ListItemButton>
   );
 }

@@ -1,38 +1,113 @@
-import { Chip } from "@mui/material";
+import { Chip, type ChipProps } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material";
 
-type Props = {
-  status: "Working" | "Maintenance" | "Stopped";
+export type StatusType =
+  | "working"
+  | "maintenance"
+  | "stopped"
+  | "open"
+  | "in_progress"
+  | "completed"
+  | "pending"
+  | "cancelled"
+  | "active"
+  | "inactive"
+  | "Working"
+  | "Maintenance"
+  | "Stopped";
+
+type NormalizedStatus =
+  | "working"
+  | "maintenance"
+  | "stopped"
+  | "open"
+  | "in_progress"
+  | "completed"
+  | "pending"
+  | "cancelled"
+  | "active"
+  | "inactive";
+
+type StatusChipProps = {
+  status: StatusType;
+  sx?: SxProps<Theme>;
 };
 
-const StatusChip = ({ status }: Props) => {
-  switch (status) {
-    case "Working":
-      return (
-        <Chip
-          label="تعمل"
-          color="success"
-          size="small"
-        />
-      );
-
-    case "Maintenance":
-      return (
-        <Chip
-          label="تحت الصيانة"
-          color="warning"
-          size="small"
-        />
-      );
-
-    default:
-      return (
-        <Chip
-          label="متوقفة"
-          color="error"
-          size="small"
-        />
-      );
+const config: Record<
+  NormalizedStatus,
+  {
+    label: string;
+    color: ChipProps["color"];
   }
+> = {
+  working: {
+    label: "تعمل",
+    color: "success",
+  },
+
+  maintenance: {
+    label: "تحت الصيانة",
+    color: "warning",
+  },
+
+  stopped: {
+    label: "متوقفة",
+    color: "error",
+  },
+
+  open: {
+    label: "مفتوح",
+    color: "info",
+  },
+
+  in_progress: {
+    label: "قيد التنفيذ",
+    color: "warning",
+  },
+
+  completed: {
+    label: "مكتمل",
+    color: "success",
+  },
+
+  pending: {
+    label: "بانتظار التنفيذ",
+    color: "secondary",
+  },
+
+  cancelled: {
+    label: "ملغي",
+    color: "error",
+  },
+
+  active: {
+    label: "نشط",
+    color: "success",
+  },
+
+  inactive: {
+    label: "غير نشط",
+    color: "default",
+  },
 };
 
-export default StatusChip;
+export default function StatusChip({
+  status,
+  sx,
+}: StatusChipProps) {
+  const normalizedStatus = status.toLowerCase() as NormalizedStatus;
+  const item = config[normalizedStatus];
+
+  return (
+    <Chip
+      label={item.label}
+      color={item.color}
+      size="small"
+      variant="filled"
+      sx={{
+        fontWeight: 600,
+        ...sx,
+      }}
+    />
+  );
+}

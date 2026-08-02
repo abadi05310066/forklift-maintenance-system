@@ -2,6 +2,7 @@ import {
   Box,
   Button,
   Chip,
+  Divider,
   Paper,
   Stack,
   Typography,
@@ -10,8 +11,11 @@ import {
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import AssessmentRoundedIcon from "@mui/icons-material/AssessmentRounded";
 import BuildRoundedIcon from "@mui/icons-material/BuildRounded";
-import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded";
 import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
+import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded";
+
+import FactoryImage from "../../../assets/images/oscar-factory.png";
+import HeroStats from "./HeroStats";
 
 import type { AppLanguage } from "../../../theme/theme";
 
@@ -22,78 +26,91 @@ type HeroBannerProps = {
 export default function HeroBanner({
   language,
 }: HeroBannerProps) {
+  const today = new Date().toLocaleDateString(
+    language === "en" ? "en-US" : "ar-SA",
+    {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }
+  );
+
   return (
     <Paper
       elevation={0}
       sx={{
         position: "relative",
         overflow: "hidden",
-        borderRadius: 6,
-        p: { xs: 4, md: 5 },
-        minHeight: 320,
+        borderRadius: 5,
+        p: { xs: 3, md: 4 },
+        minHeight: 470,
         display: "flex",
         alignItems: "center",
-        background:
-          "linear-gradient(135deg,#0F172A 0%,#0B5FFF 45%,#2563EB 100%)",
         color: "#fff",
+        boxShadow:
+          "0 20px 60px rgba(31,41,55,.25)",
+
+        backgroundImage: `url(${FactoryImage})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
       }}
     >
-      {/* Background Effects */}
-
-      <Box
-        sx={{
-          position: "absolute",
-          width: 520,
-          height: 520,
-          borderRadius: "50%",
-          background: "rgba(255,255,255,.08)",
-          top: -220,
-          right: -140,
-        }}
-      />
-
-      <Box
-        sx={{
-          position: "absolute",
-          width: 300,
-          height: 300,
-          borderRadius: "50%",
-          background: "rgba(255,255,255,.06)",
-          bottom: -150,
-          left: -100,
-        }}
-      />
-
       <Box
         sx={{
           position: "absolute",
           inset: 0,
           background:
-            "radial-gradient(circle at top right,rgba(255,255,255,.20),transparent 38%)",
+            "linear-gradient(90deg,rgba(15,23,42,.58) 0%,rgba(91,33,182,.38) 55%,rgba(249,115,22,.28) 100%)",
+          zIndex: 1,
+        }}
+      />
+
+      <Box
+        sx={{
+          position: "absolute",
+          width: 360,
+          height: 360,
+          borderRadius: "50%",
+          right: -120,
+          top: -80,
+          bgcolor: "rgba(255,255,255,.08)",
+          backdropFilter: "blur(20px)",
+        }}
+      />
+
+      <Box
+        sx={{
+          position: "absolute",
+          width: 260,
+          height: 260,
+          borderRadius: "50%",
+          left: -70,
+          bottom: -100,
+          bgcolor: "rgba(255,255,255,.05)",
         }}
       />
 
       <Stack
-        spacing={3}
+        spacing={2.5}
         sx={{
           position: "relative",
           zIndex: 2,
-          maxWidth: 720,
+          maxWidth: 760,
+          pb: 18,
         }}
       >
         <Chip
           icon={<BoltRoundedIcon />}
-          label={
-            language === "en"
-              ? "Oscar OMMS"
-              : "Oscar OMMS"
-          }
+          label="Oscar OMMS"
           sx={{
             width: "fit-content",
-            bgcolor: "rgba(255,255,255,.15)",
+            bgcolor: "rgba(255,255,255,.14)",
             color: "#fff",
             backdropFilter: "blur(12px)",
             fontWeight: 700,
+
             "& .MuiChip-icon": {
               color: "#FFD54F",
             },
@@ -101,7 +118,20 @@ export default function HeroBanner({
         />
 
         <Typography
-          variant="h3"
+          variant="overline"
+          sx={{
+            color: "rgba(255,255,255,.88)",
+            fontWeight: 700,
+            letterSpacing: 2,
+          }}
+        >
+          {language === "en"
+            ? "Good Morning 👋"
+            : "صباح الخير 👋"}
+        </Typography>
+
+        <Typography
+          variant="h4"
           fontWeight={800}
           lineHeight={1.15}
         >
@@ -110,82 +140,55 @@ export default function HeroBanner({
             : "نظام إدارة صيانة الرافعات الشوكية"}
         </Typography>
 
+        <Stack
+          direction="row"
+          spacing={1}
+          alignItems="center"
+        >
+          <CalendarMonthRoundedIcon fontSize="small" />
+
+          <Typography sx={{ opacity: .9 }}>
+            {today}
+          </Typography>
+        </Stack>
+
         <Typography
           sx={{
-            fontSize: 18,
+            fontSize: 17,
             opacity: .92,
-            maxWidth: 620,
-            lineHeight: 1.8,
+            maxWidth: 650,
+            lineHeight: 1.7,
           }}
         >
           {language === "en"
-            ? "Monitor fleet performance, preventive maintenance, work orders and maintenance costs through one integrated platform."
-            : "راقب أداء الأسطول والصيانة الوقائية وأوامر العمل وتكاليف الصيانة من خلال منصة موحدة وحديثة."}
+            ? "Monitor fleet performance, preventive maintenance, work orders and maintenance costs through one intelligent platform."
+            : "راقب أداء الأسطول والصيانة الوقائية وأوامر العمل وتكاليف الصيانة من خلال منصة ذكية متكاملة."}
         </Typography>
 
-        <Stack
-          direction="row"
-          spacing={1.5}
-          flexWrap="wrap"
-        >
-          <Chip
-            icon={<TrendingUpRoundedIcon />}
-            label={
-              language === "en"
-                ? "Real-Time Dashboard"
-                : "لوحة تحكم لحظية"
-            }
-            sx={{
-              bgcolor: "rgba(255,255,255,.14)",
-              color: "#fff",
-            }}
-          />
-
-          <Chip
-            icon={<BuildRoundedIcon />}
-            label={
-              language === "en"
-                ? "Preventive Maintenance"
-                : "الصيانة الوقائية"
-            }
-            sx={{
-              bgcolor: "rgba(255,255,255,.14)",
-              color: "#fff",
-            }}
-          />
-
-          <Chip
-            icon={<AssessmentRoundedIcon />}
-            label={
-              language === "en"
-                ? "Advanced Reports"
-                : "تقارير متقدمة"
-            }
-            sx={{
-              bgcolor: "rgba(255,255,255,.14)",
-              color: "#fff",
-            }}
-          />
-        </Stack>
+        <Divider
+          sx={{
+            bgcolor: "rgba(255,255,255,.15)",
+          }}
+        />
 
         <Stack
           direction="row"
           spacing={2}
           flexWrap="wrap"
         >
-          <Button
+                    <Button
             variant="contained"
             size="large"
             startIcon={<BuildRoundedIcon />}
             sx={{
-              px: 3.5,
-              py: 1.3,
+              px: 3,
+              py: 1.1,
               borderRadius: 3,
               bgcolor: "#fff",
-              color: "#0B5FFF",
+              color: "#5B21B6",
               fontWeight: 700,
               "&:hover": {
-                bgcolor: "#F3F6FB",
+                bgcolor: "#F3F4F6",
               },
             }}
           >
@@ -199,12 +202,11 @@ export default function HeroBanner({
             size="large"
             startIcon={<AddRoundedIcon />}
             sx={{
-              px: 3.5,
-              py: 1.3,
+              px: 3,
+              py: 1.1,
               borderRadius: 3,
               color: "#fff",
-              borderColor: "rgba(255,255,255,.45)",
-              backdropFilter: "blur(10px)",
+              borderColor: "rgba(255,255,255,.35)",
               "&:hover": {
                 borderColor: "#fff",
                 bgcolor: "rgba(255,255,255,.08)",
@@ -221,12 +223,11 @@ export default function HeroBanner({
             size="large"
             startIcon={<AssessmentRoundedIcon />}
             sx={{
-              px: 3.5,
-              py: 1.3,
+              px: 3,
+              py: 1.1,
               borderRadius: 3,
               color: "#fff",
-              borderColor: "rgba(255,255,255,.45)",
-              backdropFilter: "blur(10px)",
+              borderColor: "rgba(255,255,255,.35)",
               "&:hover": {
                 borderColor: "#fff",
                 bgcolor: "rgba(255,255,255,.08)",
@@ -239,6 +240,18 @@ export default function HeroBanner({
           </Button>
         </Stack>
       </Stack>
+
+      <Box
+        sx={{
+          position: "absolute",
+          left: 32,
+          right: 32,
+          bottom: 24,
+          zIndex: 2,
+        }}
+      >
+        <HeroStats language={language} />
+      </Box>
     </Paper>
   );
 }

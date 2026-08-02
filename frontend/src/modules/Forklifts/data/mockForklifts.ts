@@ -17,25 +17,31 @@ const mockForklifts: Forklift[] = [
     operatingHours: 4250,
     hourMeter: 4250,
 
-    department: "المستودع",
+    departmentId: 1,
+department: {
+  id: 1,
+  name: "المستودع",
+},
     location: "المصنع الرئيسي",
 
     status: "Working",
     healthScore: 96,
 
     purchaseCost: 185000,
-    totalMaintenanceCost: 12500,
+   
 
-    lastMaintenance: "2026-07-01",
-    nextMaintenance: "2026-08-01",
+    
+    
 
     purchaseDate: "2022-02-15",
-    warrantyExpiry: "2027-02-15",
+    
 
     image: "",
     qrCode: "",
 
     notes: "",
+    createdAt: new Date().toISOString(),
+updatedAt: new Date().toISOString(),
   },
 
   {
@@ -54,25 +60,31 @@ const mockForklifts: Forklift[] = [
     operatingHours: 6120,
     hourMeter: 6120,
 
-    department: "الإنتاج",
+    departmentId: 2,
+department: {
+  id: 2,
+  name: "الإنتاج",
+},
     location: "خط الإنتاج",
 
     status: "Maintenance",
     healthScore: 78,
 
     purchaseCost: 172000,
-    totalMaintenanceCost: 28400,
+    
 
-    lastMaintenance: "2026-06-20",
-    nextMaintenance: "2026-07-20",
+    
+    
 
     purchaseDate: "2021-03-10",
-    warrantyExpiry: "2026-03-10",
+    
 
     image: "",
     qrCode: "",
 
     notes: "",
+    createdAt: new Date().toISOString(),
+updatedAt: new Date().toISOString(),
   },
 
   {
@@ -91,25 +103,31 @@ const mockForklifts: Forklift[] = [
     operatingHours: 2180,
     hourMeter: 2180,
 
-    department: "الشحن",
+    departmentId: 3,
+department: {
+  id: 3,
+  name: "الشحن",
+},
     location: "ساحة التحميل",
 
     status: "Stopped",
     healthScore: 54,
 
     purchaseCost: 168000,
-    totalMaintenanceCost: 42100,
+    
 
-    lastMaintenance: "2026-05-15",
-    nextMaintenance: "2026-07-15",
+    
+    
 
     purchaseDate: "2020-01-08",
-    warrantyExpiry: "2025-01-08",
+   
 
     image: "",
     qrCode: "",
 
     notes: "",
+    createdAt: new Date().toISOString(),
+updatedAt: new Date().toISOString(),
   },
 ];
 

@@ -1,3 +1,5 @@
+
+
 export const shape = {
-  borderRadius: 20,
+  borderRadius: 16,
 };

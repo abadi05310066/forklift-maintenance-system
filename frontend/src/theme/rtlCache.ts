@@ -9,4 +9,5 @@ export const rtlCache = createCache({
 
 export const ltrCache = createCache({
   key: "muiltr",
+  stylisPlugins: [prefixer],
 });

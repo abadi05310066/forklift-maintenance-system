@@ -19,6 +19,13 @@ type Props = {
   onSave: (workOrder: Partial<WorkOrder>) => void;
 };
 
+type FormErrors = {
+  forkliftId: string;
+  title: string;
+  priority: string;
+  status: string;
+};
+
 const AddWorkOrderDialog = ({
   open,
   onClose,
@@ -29,29 +36,102 @@ const AddWorkOrderDialog = ({
   );
 
   const [form, setForm] =
-  useState<Partial<WorkOrder>>({
-    forkliftId: undefined,
-    title: "",
-    description: "",
-    priority: "Medium",
-    status: "Open",
-    estimatedCost: 0,
-    actualCost: 0,
-  });
+    useState<Partial<WorkOrder>>({
+      forkliftId: undefined,
+      title: "",
+      description: "",
+      priority: "MEDIUM",
+      status: "OPEN",
+      estimatedCost: 0,
+      actualCost: 0,
+    });
+
+  const [errors, setErrors] =
+    useState<FormErrors>({
+      forkliftId: "",
+      title: "",
+      priority: "",
+      status: "",
+    });
 
   useEffect(() => {
-  if (open) {
+    if (!open) return;
+
+    setErrors({
+      forkliftId: "",
+      title: "",
+      priority: "",
+      status: "",
+    });
+
     setForm({
       forkliftId: forklifts[0]?.id,
       title: "",
       description: "",
-      priority: "Medium",
-      status: "Open",
+      priority: "MEDIUM",
+      status: "OPEN",
       estimatedCost: 0,
       actualCost: 0,
     });
-  }
-}, [open, forklifts]);
+  }, [open, forklifts]);
+
+  const validate = () => {
+    const newErrors = {
+      forkliftId: "",
+      title: "",
+      priority: "",
+      status: "",
+    };
+
+    let valid = true;
+
+    if (!form.forkliftId) {
+      newErrors.forkliftId =
+        "يرجى اختيار الرافعة";
+      valid = false;
+    }
+
+    if (!form.title?.trim()) {
+      newErrors.title =
+        "يرجى إدخال عنوان أمر الصيانة";
+      valid = false;
+    }
+
+    if (!form.priority) {
+      newErrors.priority =
+        "يرجى اختيار الأولوية";
+      valid = false;
+    }
+
+    if (!form.status) {
+      newErrors.status =
+        "يرجى اختيار الحالة";
+      valid = false;
+    }
+
+    setErrors(newErrors);
+
+    return valid;
+  };
+
+  const handleSave = () => {
+    if (!validate()) return;
+
+    onSave({
+  ...form,
+  estimatedCost: Number(form.estimatedCost ?? 0),
+  actualCost: Number(form.actualCost ?? 0),
+});
+
+    setErrors({
+      forkliftId: "",
+      title: "",
+      priority: "",
+      status: "",
+    });
+
+    onClose();
+  };
 
   return (
     <Dialog
@@ -70,20 +150,27 @@ const AddWorkOrderDialog = ({
           spacing={2}
           sx={{ mt: 1 }}
         >
-          <Grid item xs={12}>
+                    <Grid item xs={12}>
             <TextField
               fullWidth
               select
               label="الرافعة"
-              value={form.forkliftId}
-              onChange={(e) =>
+              value={form.forkliftId ?? ""}
+              error={!!errors.forkliftId}
+              helperText={errors.forkliftId}
+              onChange={(e) => {
                 setForm({
                   ...form,
-                  forkliftId: Number(
-                    e.target.value
-                  ),
-                })
-              }
+                  forkliftId: Number(e.target.value),
+                });
+
+                if (errors.forkliftId) {
+                  setErrors({
+                    ...errors,
+                    forkliftId: "",
+                  });
+                }
+              }}
             >
               {forklifts.map((item) => (
                 <MenuItem
@@ -101,12 +188,21 @@ const AddWorkOrderDialog = ({
               fullWidth
               label="عنوان أمر الصيانة"
               value={form.title}
-              onChange={(e) =>
+              error={!!errors.title}
+              helperText={errors.title}
+              onChange={(e) => {
                 setForm({
                   ...form,
                   title: e.target.value,
-                })
-              }
+                });
+
+                if (errors.title) {
+                  setErrors({
+                    ...errors,
+                    title: "",
+                  });
+                }
+              }}
             />
           </Grid>
 
@@ -120,8 +216,7 @@ const AddWorkOrderDialog = ({
               onChange={(e) =>
                 setForm({
                   ...form,
-                  description:
-                    e.target.value,
+                  description: e.target.value,
                 })
               }
             />
@@ -133,27 +228,40 @@ const AddWorkOrderDialog = ({
               select
               label="الأولوية"
               value={form.priority}
-              onChange={(e) =>
+              error={!!errors.priority}
+              helperText={errors.priority}
+              onChange={(e) => {
                 setForm({
                   ...form,
-                  priority:
-                    e.target.value as
-                      | "Low"
-                      | "Medium"
-                      | "High",
-                })
-              }
+                  priority: e.target.value as
+                    | "LOW"
+                    | "MEDIUM"
+                    | "HIGH"
+                    | "URGENT",
+                });
+
+                if (errors.priority) {
+                  setErrors({
+                    ...errors,
+                    priority: "",
+                  });
+                }
+              }}
             >
-              <MenuItem value="Low">
+              <MenuItem value="LOW">
                 منخفضة
               </MenuItem>
 
-              <MenuItem value="Medium">
+              <MenuItem value="MEDIUM">
                 متوسطة
               </MenuItem>
 
-              <MenuItem value="High">
+              <MenuItem value="HIGH">
                 عالية
+              </MenuItem>
+
+              <MenuItem value="URGENT">
+                عاجلة
               </MenuItem>
             </TextField>
           </Grid>
@@ -161,16 +269,60 @@ const AddWorkOrderDialog = ({
           <Grid item xs={12} md={6}>
             <TextField
               fullWidth
+              select
+              label="الحالة"
+              value={form.status}
+              error={!!errors.status}
+              helperText={errors.status}
+              onChange={(e) => {
+                setForm({
+                  ...form,
+                  status: e.target.value as
+                    | "OPEN"
+                    | "IN_PROGRESS"
+                    | "COMPLETED"
+                    | "CANCELLED",
+                });
+
+                if (errors.status) {
+                  setErrors({
+                    ...errors,
+                    status: "",
+                  });
+                }
+              }}
+            >
+              <MenuItem value="OPEN">
+                مفتوح
+              </MenuItem>
+
+              <MenuItem value="IN_PROGRESS">
+                قيد التنفيذ
+              </MenuItem>
+
+              <MenuItem value="COMPLETED">
+                مكتمل
+              </MenuItem>
+
+              <MenuItem value="CANCELLED">
+                ملغي
+              </MenuItem>
+            </TextField>
+          </Grid>
+
+          <Grid item xs={12}>
+            <TextField
+              fullWidth
               type="number"
               label="التكلفة التقديرية"
-              value={form.estimatedCost}
+              value={form.estimatedCost ?? 0}
               onChange={(e) =>
                 setForm({
                   ...form,
                   estimatedCost:
-                    Number(
-                      e.target.value
-                    ),
+  e.target.value === ""
+    ? 0
+    : Number(e.target.value),
                 })
               }
             />
@@ -185,9 +337,7 @@ const AddWorkOrderDialog = ({
 
         <Button
           variant="contained"
-          onClick={() => {
-            onSave(form);
-          }}
+          onClick={handleSave}
         >
           حفظ
         </Button>

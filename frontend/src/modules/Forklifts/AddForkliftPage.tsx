@@ -230,21 +230,24 @@ const [form, setForm] = useState<Forklift>({
 
     try {
       await forkliftService.create({
-        code: form.code,
-        name: form.name,
-        brand: form.brand,
-        model: form.model,
-        serialNumber: form.serialNumber,
-        manufactureYear: form.manufactureYear,
-        purchaseDate: form.purchaseDate,
-        purchaseCost: form.purchaseCost,
-        operatingHours: form.operatingHours,
-        healthScore: form.healthScore,
-        status: form.status,
-        location: form.location,
-        departmentId: form.departmentId,
-      });
+  code: form.code,
+  name: form.name,
+  brand: form.brand,
+  model: form.model,
+  serialNumber: form.serialNumber,
+  manufactureYear: form.manufactureYear,
 
+  purchaseDate: form.purchaseDate
+    ? new Date(form.purchaseDate).toISOString()
+    : undefined,
+
+  purchaseCost: form.purchaseCost,
+  operatingHours: form.operatingHours,
+  healthScore: form.healthScore,
+  status: form.status,
+  location: form.location,
+  departmentId: form.departmentId,
+});
       navigate("/forklifts");
     } catch (error) {
       console.error(error);

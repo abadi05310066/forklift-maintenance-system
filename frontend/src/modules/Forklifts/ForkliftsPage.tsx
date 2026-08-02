@@ -16,15 +16,8 @@ const ForkliftsPage = () => {
 );
 
   const [search, setSearch] = useState("");
-  useEffect(() => {
+ useEffect(() => {
   loadForklifts();
-}, [loadForklifts]);
-useEffect(() => {
-  loadForklifts();
-
-  setTimeout(() => {
-    console.log(useForkliftStore.getState().forklifts);
-  }, 1000);
 }, [loadForklifts]);
 
   const filteredForklifts = useMemo(() => {

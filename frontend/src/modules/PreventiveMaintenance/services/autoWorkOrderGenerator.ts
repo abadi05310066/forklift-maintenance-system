@@ -7,7 +7,7 @@ import { evaluatePlan } from "./preventiveMaintenanceEngine";
 export const generatePreventiveWorkOrders = (
   forklifts: Forklift[],
   plans: MaintenancePlan[],
-  existingOrders: WorkOrder[],
+  _existingOrders: WorkOrder[],
   hasOpenPreventiveWorkOrder: (
     forkliftId: number,
     preventivePlanId: number
@@ -45,51 +45,38 @@ export const generatePreventiveWorkOrders = (
       }
 
       const order: WorkOrder = {
-        id:
-          Date.now() +
-          Math.floor(
-            Math.random() * 1000
-          ),
+  id:
+    Date.now() +
+    Math.floor(Math.random() * 1000),
 
-        orderNumber: `WO-${Date.now()}`,
+  workOrderNo: `WO-${Date.now()}`,
 
-        forkliftId: forklift.id,
+  forkliftId: forklift.id,
 
-        preventivePlanId: plan.id,
+  title: plan.name,
 
-        source:
-          "PreventiveMaintenance",
+  description: plan.description,
 
-        title: plan.name,
+  priority: "HIGH",
 
-        description:
-          plan.description,
+  status: "OPEN",
 
-        priority: "High",
+  laborCost: 0,
 
-        status: "Open",
+  partsCost: 0,
 
-        technician: "",
+  estimatedCost: plan.estimatedCost,
 
-        createdDate: new Date()
-          .toISOString()
-          .substring(0, 10),
+  actualCost: 0,
 
-        estimatedHours:
-          plan.estimatedHours,
+  totalCost: 0,
 
-        actualHours: 0,
+  openedAt: new Date().toISOString(),
 
-        laborCost: 0,
+  createdAt: new Date().toISOString(),
 
-        sparePartsCost: 0,
-
-        externalCost: 0,
-
-        totalCost: 0,
-
-        notes: "",
-      };
+  updatedAt: new Date().toISOString(),
+};
 
       newOrders.push(order);
     });

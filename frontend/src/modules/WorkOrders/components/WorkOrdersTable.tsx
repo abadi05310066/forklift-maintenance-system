@@ -43,19 +43,23 @@ const WorkOrdersTable = ({
         const value = params.value as string;
 
         const map = {
-          High: {
-            label: "عالية",
-            color: "error",
-          },
-          Medium: {
-            label: "متوسطة",
-            color: "warning",
-          },
-          Low: {
-            label: "منخفضة",
-            color: "success",
-          },
-        } as const;
+  URGENT: {
+    label: "عاجلة",
+    color: "secondary",
+  },
+  HIGH: {
+    label: "عالية",
+    color: "error",
+  },
+  MEDIUM: {
+    label: "متوسطة",
+    color: "warning",
+  },
+  LOW: {
+    label: "منخفضة",
+    color: "success",
+  },
+} as const;
 
         return (
           <Chip
@@ -74,19 +78,23 @@ const WorkOrdersTable = ({
         const value = params.value as string;
 
         const map = {
-          Open: {
-            label: "مفتوح",
-            color: "default",
-          },
-          InProgress: {
-            label: "قيد التنفيذ",
-            color: "warning",
-          },
-          Completed: {
-            label: "مكتمل",
-            color: "success",
-          },
-        } as const;
+  OPEN: {
+    label: "مفتوح",
+    color: "info",
+  },
+  IN_PROGRESS: {
+    label: "قيد التنفيذ",
+    color: "warning",
+  },
+  COMPLETED: {
+    label: "مكتمل",
+    color: "success",
+  },
+  CANCELLED: {
+    label: "ملغي",
+    color: "default",
+  },
+} as const;
 
         return (
           <Chip
@@ -109,7 +117,9 @@ const WorkOrdersTable = ({
       headerName: "التكلفة الفعلية",
       flex: 1.2,
       renderCell: (params) =>
-        `${Number(params.value).toLocaleString()} ريال`,
+  params.value != null
+    ? `${Number(params.value).toLocaleString("en-US")} ريال`
+    : "-",
     },
     {
       field: "openedAt",

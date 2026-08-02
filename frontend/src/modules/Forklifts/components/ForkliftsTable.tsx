@@ -178,24 +178,31 @@ const ForkliftsTable = ({ forklifts }: Props) => {
           </Button>
 
           <Button
-            size="small"
-            color="error"
-            variant="outlined"
-            startIcon={<DeleteIcon />}
-            onClick={async () => {
-              if (
-                !window.confirm(
-                  "هل تريد حذف هذه الرافعة؟"
-                )
-              ) {
-                return;
-              }
+  size="small"
+  color="error"
+  variant="outlined"
+  startIcon={<DeleteIcon />}
+  onClick={async () => {
+    if (
+      !window.confirm(
+        "هل تريد حذف هذه الرافعة؟"
+      )
+    ) {
+      return;
+    }
 
-              await deleteForklift(params.row.id);
-            }}
-          >
-            حذف
-          </Button>
+    try {
+      await deleteForklift(params.row.id);
+    } catch (error: any) {
+      alert(
+        error.response?.data?.message ??
+          "حدث خطأ أثناء حذف الرافعة."
+      );
+    }
+  }}
+>
+  حذف
+</Button>
         </Stack>
       ),
     },

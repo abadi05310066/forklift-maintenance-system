@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Collapse,
   List,
@@ -27,7 +27,22 @@ export default function SidebarSection({
   activePath,
   onNavigate,
 }: SidebarSectionProps) {
-  const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
+  const defaultState = useMemo(() => {
+    const state: Record<string, boolean> = {};
+
+    items.forEach((item) => {
+      if (
+        item.children?.some((child) => child.path === activePath)
+      ) {
+        state[item.id] = true;
+      }
+    });
+
+    return state;
+  }, [items, activePath]);
+
+  const [openSections, setOpenSections] =
+    useState<Record<string, boolean>>(defaultState);
 
   const toggleSection = (id: string) => {
     setOpenSections((prev) => ({
@@ -44,65 +59,111 @@ export default function SidebarSection({
         if (hasChildren) {
           const open = openSections[item.id] ?? true;
 
+          const hasActiveChild = item.children!.some(
+            (child) => child.path === activePath
+          );
+
           return (
-            <div key={item.id}>
+            <List
+              key={item.id}
+              disablePadding
+              sx={{ mb: 1 }}
+            >
               <ListItemButton
                 onClick={() => toggleSection(item.id)}
                 sx={{
-                  height: 54,
+                  minHeight: 52,
                   borderRadius: 3,
-                  mb: 1,
+                  px: 2,
+                  transition: "all .25s ease",
+
+                  bgcolor: hasActiveChild
+                    ? "primary.light"
+                    : "transparent",
+
+                  color: hasActiveChild
+                    ? "primary.contrastText"
+                    : "text.primary",
+
+                  "&:hover": {
+                    bgcolor: hasActiveChild
+                      ? "primary.main"
+                      : "action.hover",
+                  },
                 }}
               >
-                <ListItemIcon sx={{ minWidth: 42 }}>
+                <ListItemIcon
+                  sx={{
+                    minWidth: 42,
+                    color: "inherit",
+                  }}
+                >
                   <item.icon />
                 </ListItemIcon>
 
                 <ListItemText
                   primary={
-                    <Typography fontWeight={600}>
+                    <Typography
+                      fontWeight={600}
+                      fontSize={14}
+                    >
                       {item.label[language]}
                     </Typography>
                   }
                 />
 
                 {open ? (
-                  <ExpandLessRoundedIcon />
+                  <ExpandLessRoundedIcon fontSize="small" />
                 ) : (
-                  <ExpandMoreRoundedIcon />
+                  <ExpandMoreRoundedIcon fontSize="small" />
                 )}
               </ListItemButton>
 
-              <Collapse in={open} timeout="auto" unmountOnExit>
-                <List disablePadding sx={{ pl: 2 }}>
+              <Collapse
+                in={open}
+                timeout={250}
+                unmountOnExit
+              >
+                <List
+                  disablePadding
+                  sx={{
+                    pl: 2,
+                    pt: 0.5,
+                  }}
+                >
                   {item.children!.map((child) => (
                     <SidebarItem
                       key={child.id}
                       label={child.label[language]}
                       icon={child.icon}
                       active={activePath === child.path}
-                      onClick={() => child.path && onNavigate?.(child.path)}
+                      onClick={() =>
+                        child.path &&
+                        onNavigate?.(child.path)
+                      }
                     />
                   ))}
                 </List>
               </Collapse>
-            </div>
+            </List>
           );
         }
 
         if (!item.path) {
-          return null;
-        }
+  return null;
+}
 
-        return (
-          <SidebarItem
-            key={item.id}
-            label={item.label[language]}
-            icon={item.icon}
-            active={activePath === item.path}
-            onClick={() => onNavigate?.(item.path!)}
-          />
-        );
+const path = item.path;
+
+return (
+  <SidebarItem
+    key={item.id}
+    label={item.label[language]}
+    icon={item.icon}
+    active={activePath === path}
+    onClick={() => onNavigate?.(path)}
+  />
+);
       })}
     </List>
   );

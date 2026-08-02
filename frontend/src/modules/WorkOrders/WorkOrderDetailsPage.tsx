@@ -21,9 +21,11 @@ import { useForkliftStore } from "../Forklifts/store/forkliftStore";
 const WorkOrderDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-const loadWorkOrders = useWorkOrderStore(
-  (state) => state.loadWorkOrders
-);
+
+  const loadWorkOrders = useWorkOrderStore(
+    (state) => state.loadWorkOrders
+  );
+
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
 
@@ -35,8 +37,8 @@ const loadWorkOrders = useWorkOrderStore(
     (state) => state.deleteWorkOrder
   );
 
-  const workOrder = useWorkOrderStore(
-    (state) => state.getWorkOrderById(Number(id))
+  const workOrder = useWorkOrderStore((state) =>
+    state.getWorkOrderById(Number(id))
   );
 
   const forklift = useForkliftStore((state) =>
@@ -142,13 +144,22 @@ const loadWorkOrders = useWorkOrderStore(
             <Chip
               sx={{ mt: 1 }}
               color={
-                workOrder.status === "Completed"
+                workOrder.status === "COMPLETED"
                   ? "success"
-                  : workOrder.status === "InProgress"
+                  : workOrder.status === "IN_PROGRESS"
                   ? "warning"
+                  : workOrder.status === "OPEN"
+                  ? "info"
                   : "default"
               }
-              label={workOrder.status}
+              label={
+                {
+                  OPEN: "مفتوح",
+                  IN_PROGRESS: "قيد التنفيذ",
+                  COMPLETED: "مكتمل",
+                  CANCELLED: "ملغي",
+                }[workOrder.status]
+              }
             />
           </Grid>
 
@@ -159,7 +170,23 @@ const loadWorkOrders = useWorkOrderStore(
 
             <Chip
               sx={{ mt: 1 }}
-              label={workOrder.priority}
+              color={
+                workOrder.priority === "URGENT"
+                  ? "secondary"
+                  : workOrder.priority === "HIGH"
+                  ? "error"
+                  : workOrder.priority === "MEDIUM"
+                  ? "warning"
+                  : "success"
+              }
+              label={
+                {
+                  LOW: "منخفضة",
+                  MEDIUM: "متوسطة",
+                  HIGH: "عالية",
+                  URGENT: "عاجلة",
+                }[workOrder.priority]
+              }
             />
           </Grid>
 
@@ -169,9 +196,11 @@ const loadWorkOrders = useWorkOrderStore(
             </Typography>
 
             <Typography>
-              {new Date(
-                workOrder.openedAt
-              ).toLocaleDateString("ar-SA")}
+              {workOrder.openedAt
+                ? new Date(
+                    workOrder.openedAt
+                  ).toLocaleDateString("ar-SA")
+                : "-"}
             </Typography>
           </Grid>
 
@@ -212,18 +241,18 @@ const loadWorkOrders = useWorkOrderStore(
               {workOrder.description || "-"}
             </Typography>
           </Grid>
-        </Grid>
+                  </Grid>
 
         <EditWorkOrderDialog
-  open={editOpen}
-  workOrder={workOrder}
-  onClose={() => setEditOpen(false)}
-  onSave={async (id, data) => {
-    await updateWorkOrder(id, data);
-    setEditOpen(false);
-    await loadWorkOrders();
-  }}
-/>
+          open={editOpen}
+          workOrder={workOrder}
+          onClose={() => setEditOpen(false)}
+          onSave={async (id, data) => {
+            await updateWorkOrder(id, data);
+            setEditOpen(false);
+            await loadWorkOrders();
+          }}
+        />
 
         <ConfirmDialog
           open={deleteOpen}

@@ -36,21 +36,29 @@ const Sidebar = ({
     <Paper
       elevation={0}
       sx={{
-        width: 290,
+        width: "100%",
+        maxWidth: 290,
         height: "100%",
-        minHeight: "calc(100vh - 32px)",
-        borderRadius: 6,
-        bgcolor: "#ffffff",
+        minHeight: "100%",
         display: "flex",
         flexDirection: "column",
-        border: "1px solid #E5E7EB",
         overflow: "hidden",
-        boxShadow: "0 20px 45px rgba(15,23,42,.08)",
+        bgcolor: "background.paper",
+        borderRadius: {
+          xs: 4,
+          md: 6,
+        },
+        border: "1px solid",
+        borderColor: "divider",
+        boxShadow: "0 16px 40px rgba(15,23,42,.08)",
       }}
     >
       <Toolbar
         sx={{
-          minHeight: "18px !important",
+          minHeight: {
+            xs: 12,
+            md: 18,
+          },
         }}
       />
 
@@ -64,6 +72,7 @@ const Sidebar = ({
           px: 2,
           py: 2,
           overflowY: "auto",
+          overflowX: "hidden",
 
           "&::-webkit-scrollbar": {
             width: 6,
@@ -71,7 +80,11 @@ const Sidebar = ({
 
           "&::-webkit-scrollbar-thumb": {
             bgcolor: "#CBD5E1",
-            borderRadius: 99,
+            borderRadius: 999,
+          },
+
+          "&::-webkit-scrollbar-track": {
+            bgcolor: "transparent",
           },
         }}
       >
@@ -88,24 +101,36 @@ const Sidebar = ({
 
       <Divider />
 
-      <Box sx={{ p: 2 }}>
+      <Box
+        sx={{
+          p: 2,
+        }}
+      >
         <ListItemButton
           onClick={() => {
             onLogout();
             onClose();
           }}
           sx={{
-            borderRadius: 4,
-            py: 1.5,
-            transition: ".25s",
+            borderRadius: 3,
+            py: 1.4,
+            transition: "all .25s ease",
 
             "&:hover": {
               bgcolor: "#FEF2F2",
               transform: "translateY(-2px)",
             },
+
+            "&:active": {
+              transform: "scale(.98)",
+            },
           }}
         >
-          <ListItemIcon>
+          <ListItemIcon
+            sx={{
+              minWidth: 40,
+            }}
+          >
             <LogoutRoundedIcon color="error" />
           </ListItemIcon>
 

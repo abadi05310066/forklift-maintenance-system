@@ -41,9 +41,9 @@ export const generateMaintenanceAlerts = (
         level: result.status,
 
         currentValue:
-          plan.type === "Hours"
-            ? forklift.hourMeter
-            : 0,
+  plan.type === "Hours"
+    ? forklift.hourMeter || 0
+    : 0,
 
         targetValue: plan.interval,
 

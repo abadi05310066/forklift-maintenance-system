@@ -9,8 +9,17 @@ export interface User {
 
 export interface AuthState {
   isAuthenticated: boolean;
+
   user: User | null;
 
-  login: () => void;
+  loading: boolean;
+
+  error: string | null;
+
+  login: (
+    username: string,
+    password: string
+  ) => Promise<void>;
+
   logout: () => void;
 }

@@ -23,78 +23,87 @@ export default function AnalyticsSection({
 }: AnalyticsSectionProps) {
   return (
     <SectionCard
+  title={
+    language === "en"
+      ? "Maintenance Analytics"
+      : "تحليلات الصيانة"
+  }
+  subtitle={
+    language === "en"
+      ? "Performance indicators and maintenance trends"
+      : "مؤشرات الأداء واتجاهات الصيانة"
+  }
+  sx={{
+    "& .MuiPaper-root": {
+      height: "100%",
+    },
+  }}
+>
+    
+      <Grid container spacing={3}>
+  <Grid item xs={12} xl={8}>
+    <SectionCard
       title={
         language === "en"
-          ? "Maintenance Analytics"
-          : "تحليلات الصيانة"
-      }
-      subtitle={
-        language === "en"
-          ? "Performance indicators and maintenance trends"
-          : "مؤشرات الأداء واتجاهات الصيانة"
+          ? "Maintenance Cost"
+          : "تكلفة الصيانة"
       }
     >
-      <Grid container spacing={3}>
-        <Grid item xs={12} lg={6}>
-          <SectionCard
-            title={
-              language === "en"
-                ? "Maintenance Cost"
-                : "تكلفة الصيانة"
-            }
-          >
-            <MaintenanceCostChart
-              language={language}
-              workOrders={workOrders}
-            />
-          </SectionCard>
-        </Grid>
+      <MaintenanceCostChart
+        language={language}
+        workOrders={workOrders}
+      />
+    </SectionCard>
+  </Grid>
 
-        <Grid item xs={12} lg={6}>
-          <SectionCard
-            title={
-              language === "en"
-                ? "Work Orders"
-                : "أوامر العمل"
-            }
-          >
-            <WorkOrdersChart
-              language={language}
-              workOrders={workOrders}
-            />
-          </SectionCard>
-        </Grid>
+  <Grid item xs={12} xl={4}>
+    <SectionCard
+      title={
+        language === "en"
+          ? "Fleet Availability"
+          : "جاهزية الأسطول"
+      }
+    >
+      <FleetAvailabilityGauge
+        language={language}
+        forklifts={forklifts}
+      />
+    </SectionCard>
+  </Grid>
 
-        <Grid item xs={12} lg={6}>
-          <SectionCard
-            title={
-              language === "en"
-                ? "Fleet Availability"
-                : "جاهزية الأسطول"
-            }
-          >
-            <FleetAvailabilityGauge
-              language={language}
-              forklifts={forklifts}
-            />
-          </SectionCard>
-        </Grid>
+  <Grid item xs={12} md={6}>
+    <SectionCard
+      title={
+        language === "en"
+          ? "Work Orders"
+          : "أوامر العمل"
+      }
+    >
+      <WorkOrdersChart
+        language={language}
+        workOrders={workOrders}
+      />
+    </SectionCard>
+  </Grid>
 
-        <Grid item xs={12} lg={6}>
-          <SectionCard
-            title={
-              language === "en"
-                ? "Maintenance Status"
-                : "حالة أوامر العمل"
-            }
-          >
-            <MaintenanceTypeChart
-              language={language}
-              workOrders={workOrders}
-            />
-          </SectionCard>
-        </Grid>
-      </Grid>
+  <Grid item xs={12} md={6}>
+    <SectionCard
+      title={
+        language === "en"
+          ? "Maintenance Status"
+          : "حالة أوامر العمل"
+      }
+    >
+      <MaintenanceTypeChart
+        language={language}
+        workOrders={workOrders}
+      />
+    </SectionCard>
+  </Grid>
+</Grid>
+          
+  
+       
     </SectionCard>
   );
 }

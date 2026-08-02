@@ -19,7 +19,7 @@ type MainLayoutProps = {
   onLogout: () => void;
 };
 
-const drawerWidth = 300;
+const drawerWidth = 290;
 
 export default function MainLayout({
   children,
@@ -29,14 +29,17 @@ export default function MainLayout({
 }: MainLayoutProps) {
   const theme = useTheme();
 
-  const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
+  const isMobile = useMediaQuery(
+    theme.breakpoints.down("lg")
+  );
 
   const location = useLocation();
 
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] =
+    useState(false);
 
   const handleDrawerToggle = () => {
-    setMobileOpen((v) => !v);
+    setMobileOpen((prev) => !prev);
   };
 
   return (
@@ -44,8 +47,28 @@ export default function MainLayout({
       sx={{
         display: "flex",
         minHeight: "100vh",
-        background:
-          "linear-gradient(180deg,#EEF4FF 0%,#F7F9FC 30%,#FFFFFF 100%)",
+        overflow: "hidden",
+        background: `
+linear-gradient(
+180deg,
+#F3F5FA 0%,
+#EEF2F8 45%,
+#F8FAFD 100%
+),
+
+radial-gradient(
+circle at top right,
+rgba(91,33,182,.08),
+transparent 30%
+),
+
+radial-gradient(
+circle at bottom left,
+rgba(249,115,22,.08),
+transparent 35%
+)
+`,
+backgroundAttachment: "fixed",
       }}
     >
       {!isMobile && (
@@ -54,7 +77,7 @@ export default function MainLayout({
             width: drawerWidth,
             flexShrink: 0,
             p: 2,
-            pr: 0,
+            display: "flex",
           }}
         >
           <Sidebar
@@ -76,15 +99,25 @@ export default function MainLayout({
             keepMounted: true,
           }}
           sx={{
+            "& .MuiBackdrop-root": {
+              backdropFilter: "blur(10px)",
+              background: "rgba(15,23,42,.35)",
+            },
+
             "& .MuiDrawer-paper": {
               width: drawerWidth,
-              border: "none",
               bgcolor: "transparent",
+              border: "none",
               boxShadow: "none",
             },
           }}
         >
-          <Box sx={{ p: 2 }}>
+          <Box
+            sx={{
+              p: 2,
+              height: "100%",
+            }}
+          >
             <Sidebar
               language={language}
               currentPath={location.pathname}
@@ -100,36 +133,77 @@ export default function MainLayout({
         component="main"
         sx={{
           flex: 1,
+          minWidth: 0,
           display: "flex",
           flexDirection: "column",
-          minWidth: 0,
+          overflow: "hidden",
         }}
-      >
-        <Header
+      >        <Header
           language={language}
           setLanguage={setLanguage}
           onMenuClick={handleDrawerToggle}
           onLogout={onLogout}
-          title="Oscar OMMS"
+          title="Oscar Enterprise"
         />
 
-        <Toolbar sx={{ minHeight: "84px !important" }} />
+        <Toolbar
+          sx={{
+            minHeight: "72px !important",
+          }}
+        />
 
         <Box
           sx={{
             flex: 1,
-            px: { xs: 2, md: 4 },
-            pb: 4,
-            overflowY: "auto",
+            overflow: "auto",
+            px: {
+              xs: 2,
+              md: 4,
+              lg: 5,
+            },
+            py: {
+              xs: 2,
+              md: 3,
+            },
+
+            "&::-webkit-scrollbar": {
+              width: 8,
+              height: 8,
+            },
+
+            "&::-webkit-scrollbar-thumb": {
+              backgroundColor: "rgba(148,163,184,.45)",
+              borderRadius: 999,
+            },
+
+            "&::-webkit-scrollbar-track": {
+              backgroundColor: "transparent",
+            },
           }}
         >
           <Box
             sx={{
-              minHeight: "100%",
-              borderRadius: 5,
-              bgcolor: "#fff",
-              p: { xs: 2, md: 4 },
-              boxShadow: "0 10px 40px rgba(15,23,42,.08)",
+              width: "100%",
+              maxWidth: 1700,
+              mx: "auto",
+
+              display: "flex",
+              flexDirection: "column",
+              gap: 3,
+
+              animation: "fadeWorkspace .35s ease",
+
+              "@keyframes fadeWorkspace": {
+                from: {
+                  opacity: 0,
+                  transform: "translateY(12px)",
+                },
+
+                to: {
+                  opacity: 1,
+                  transform: "translateY(0)",
+                },
+              },
             }}
           >
             {children}

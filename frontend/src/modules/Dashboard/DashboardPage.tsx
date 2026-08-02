@@ -10,9 +10,10 @@ import BuildRoundedIcon from "@mui/icons-material/BuildRounded";
 import TimelineRoundedIcon from "@mui/icons-material/TimelineRounded";
 import WarningRoundedIcon from "@mui/icons-material/WarningRounded";
 import HeroBanner from "./components/HeroBanner";
+import HeroStats from "./components/HeroStats";
 import PageHeader from "../../components/common/PageHeader";
 import SectionCard from "../../components/common/SectionCard";
-import BaseStatsCard from "../../components/common/BaseStatsCard";
+import { Box } from "@mui/material";
 import AlertsPanel from "./components/AlertsPanel";
 import FleetStatusCard from "./components/FleetStatusCard";
 import { useForkliftStore } from "../Forklifts/store/forkliftStore";
@@ -58,12 +59,12 @@ useEffect(() => {
 
   const openWorkOrders = workOrders.filter(
     (w) =>
-      w.status === "Open" ||
-      w.status === "InProgress"
+      w.status === "OPEN"||
+      w.status === "IN_PROGRESS"
   ).length;
 
   const completedWorkOrders = workOrders.filter(
-    (w) => w.status === "Completed"
+    (w) => w.status === "COMPLETED"
   ).length;
 
   const totalMaintenanceCost = workOrders.reduce(
@@ -200,21 +201,13 @@ const stats = [
       }
     />
 
-    <HeroBanner language={language} />
+   <>
+  <HeroBanner language={language} />
 
-    <Grid container spacing={3}>
-      {stats.map((stat) => (
-        <Grid
-          item
-          xs={12}
-          sm={6}
-          lg={3}
-          key={stat.title}
-        >
-          <BaseStatsCard {...stat} />
-        </Grid>
-      ))}
-    </Grid>
+  
+</>
+
+
 
     <Grid container spacing={3}>
       

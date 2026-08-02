@@ -4,7 +4,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 
 import DashboardPage from "../modules/Dashboard/DashboardPage";
-
+import MaintenanceListPage from "../modules/Maintenance/pages/MaintenanceListPage";
 import ForkliftsPage from "../modules/Forklifts/ForkliftsPage";
 import AddForkliftPage from "../modules/Forklifts/AddForkliftPage";
 import ForkliftDetailsPage from "../modules/Forklifts/ForkliftDetailsPage";
@@ -22,8 +22,14 @@ import type { AppLanguage } from "../theme/theme";
 type AppRoutesProps = {
   language: AppLanguage;
   setLanguage: (value: AppLanguage) => void;
+
   isAuthenticated: boolean;
-  onLogin: () => void;
+
+  onLogin: (
+    username: string,
+    password: string
+  ) => Promise<void>;
+
   onLogout: () => void;
 };
 
@@ -35,17 +41,17 @@ const AppRoutes = ({
   onLogout,
 }: AppRoutesProps) => {
   const Protected = (page: ReactNode) =>
-    isAuthenticated ? (
-      <MainLayout
-        language={language}
-        setLanguage={setLanguage}
-        onLogout={onLogout}
-      >
-        {page}
-      </MainLayout>
-    ) : (
-      <Navigate to="/login" replace />
-    );
+  isAuthenticated ? (
+    <MainLayout
+      language={language}
+      setLanguage={setLanguage}
+      onLogout={onLogout}
+    >
+      {page}
+    </MainLayout>
+  ) : (
+    <Navigate to="/login" replace />
+  );
 
   return (
     <Routes>
@@ -115,7 +121,10 @@ const AppRoutes = ({
           <WorkOrderDetailsPage />
         )}
       />
-
+<Route
+  path="/maintenance"
+  element={Protected(<MaintenanceListPage />)}
+/>
       <Route
         path="/preventive-maintenance"
         element={Protected(

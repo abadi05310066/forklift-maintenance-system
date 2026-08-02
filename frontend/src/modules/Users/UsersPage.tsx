@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-import PageHeader from "../../components/page/PageHeader";
+import PageHeader from "../../components/common/PageHeader";
 import UsersToolbar from "./components/UsersToolbar";
 import UsersTable from "./components/UsersTable";
 

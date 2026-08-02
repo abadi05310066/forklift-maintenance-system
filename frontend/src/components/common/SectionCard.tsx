@@ -8,12 +8,15 @@ import {
   useTheme,
 } from "@mui/material";
 import type { ReactNode } from "react";
+import type { SxProps, Theme } from "@mui/material";
 
 type SectionCardProps = {
   title: string;
   children: ReactNode;
   subtitle?: string;
   action?: ReactNode;
+  sx?: SxProps<Theme>;
+  contentSx?: SxProps<Theme>;
 };
 
 export default function SectionCard({
@@ -21,6 +24,8 @@ export default function SectionCard({
   subtitle,
   action,
   children,
+  sx,
+  contentSx,
 }: SectionCardProps) {
   const theme = useTheme();
 
@@ -28,18 +33,24 @@ export default function SectionCard({
     <Card
       elevation={0}
       sx={{
-        height: "100%",
-        borderRadius: 4,
-        border: `1px solid ${theme.palette.divider}`,
-        overflow: "hidden",
-        transition: "all .25s ease",
+  borderRadius: 6,
+  border: "1px solid #E7EBF3",
+  background: "#FCFCFD",
+  boxShadow: "0 12px 30px rgba(15,23,42,.06)",
+  transition: ".25s",
 
-        "&:hover": {
-          boxShadow: "0 12px 28px rgba(15,23,42,.06)",
-        },
-      }}
+  "&:hover": {
+    transform: "translateY(-4px)",
+    boxShadow: "0 20px 45px rgba(15,23,42,.10)",
+  },
+}}
     >
-      <CardContent sx={{ p: 3 }}>
+      <CardContent
+        sx={{
+          p: 3,
+          ...contentSx,
+        }}
+      >
         <Stack
           direction="row"
           justifyContent="space-between"
@@ -67,7 +78,7 @@ export default function SectionCard({
             )}
           </Box>
 
-          {action}
+          {action && <Box>{action}</Box>}
         </Stack>
 
         <Divider sx={{ my: 2.5 }} />

@@ -109,8 +109,7 @@ const EditWorkOrderDialog = ({
               onChange={(e) =>
                 setForm({
                   ...form,
-                  description:
-                    e.target.value,
+                  description: e.target.value,
                 })
               }
             />
@@ -121,28 +120,67 @@ const EditWorkOrderDialog = ({
               fullWidth
               select
               label="الأولوية"
-              value={form.priority ?? "Medium"}
+              value={form.priority ?? "MEDIUM"}
               onChange={(e) =>
                 setForm({
                   ...form,
-                  priority:
-                    e.target.value as
-                      | "Low"
-                      | "Medium"
-                      | "High",
+                  priority: e.target.value as
+                    | "LOW"
+                    | "MEDIUM"
+                    | "HIGH"
+                    | "URGENT",
                 })
               }
             >
-              <MenuItem value="Low">
+              <MenuItem value="LOW">
                 منخفضة
               </MenuItem>
 
-              <MenuItem value="Medium">
+              <MenuItem value="MEDIUM">
                 متوسطة
               </MenuItem>
 
-              <MenuItem value="High">
+              <MenuItem value="HIGH">
                 عالية
+              </MenuItem>
+
+              <MenuItem value="URGENT">
+                عاجلة
+              </MenuItem>
+            </TextField>
+          </Grid>
+
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              select
+              label="الحالة"
+              value={form.status ?? "OPEN"}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  status: e.target.value as
+                    | "OPEN"
+                    | "IN_PROGRESS"
+                    | "COMPLETED"
+                    | "CANCELLED",
+                })
+              }
+            >
+              <MenuItem value="OPEN">
+                مفتوح
+              </MenuItem>
+
+              <MenuItem value="IN_PROGRESS">
+                قيد التنفيذ
+              </MenuItem>
+
+              <MenuItem value="COMPLETED">
+                مكتمل
+              </MenuItem>
+
+              <MenuItem value="CANCELLED">
+                ملغي
               </MenuItem>
             </TextField>
           </Grid>
@@ -152,16 +190,16 @@ const EditWorkOrderDialog = ({
               fullWidth
               type="number"
               label="التكلفة التقديرية"
-              value={
-                form.estimatedCost ?? 0
-              }
+              value={form.estimatedCost ?? 0}
               onChange={(e) =>
                 setForm({
                   ...form,
                   estimatedCost:
-                    Number(
-                      e.target.value
-                    ),
+                    e.target.value === ""
+                      ? 0
+                      : Number(
+                          e.target.value
+                        ),
                 })
               }
             />
@@ -177,12 +215,19 @@ const EditWorkOrderDialog = ({
         <Button
           variant="contained"
           onClick={() => {
-            if (workOrder) {
-              console.log("FORM:", form);
+            if (!workOrder) return;
 
-onSave(workOrder.id, form);
-              onSave(workOrder.id, form);
-            }
+            onSave(workOrder.id, {
+              ...form,
+              estimatedCost: Number(
+                form.estimatedCost ?? 0
+              ),
+              actualCost: Number(
+                form.actualCost ?? 0
+              ),
+            });
+
+            onClose();
           }}
         >
           حفظ

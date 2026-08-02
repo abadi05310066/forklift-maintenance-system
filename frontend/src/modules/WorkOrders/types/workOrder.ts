@@ -1,12 +1,14 @@
 export type WorkOrderPriority =
-  | "Low"
-  | "Medium"
-  | "High";
+  | "LOW"
+  | "MEDIUM"
+  | "HIGH"
+  | "URGENT";
 
 export type WorkOrderStatus =
-  | "Open"
-  | "InProgress"
-  | "Completed";
+  | "OPEN"
+  | "IN_PROGRESS"
+  | "COMPLETED"
+  | "CANCELLED";
 
 export interface WorkOrder {
   id: number;
@@ -25,11 +27,28 @@ export interface WorkOrder {
 
   status: WorkOrderStatus;
 
+  // تفاصيل الصيانة
+  failureReason?: string;
+
+  actionTaken?: string;
+
+  hoursReading?: number;
+
+  // التكاليف
+  laborCost: number;
+
+  partsCost: number;
+
   estimatedCost: number;
 
   actualCost: number;
 
+  totalCost: number;
+
+  // الوقت
   openedAt: string;
+
+  startedAt?: string | null;
 
   completedAt?: string | null;
 

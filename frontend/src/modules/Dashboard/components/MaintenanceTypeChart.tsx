@@ -22,15 +22,15 @@ export default function MaintenanceTypeChart({
   workOrders,
 }: MaintenanceTypeChartProps) {
   const open = workOrders.filter(
-    (w) => w.status === "Open"
+    (w) => w.status === "OPEN"
   ).length;
 
   const inProgress = workOrders.filter(
-    (w) => w.status === "InProgress"
+    (w) => w.status === "IN_PROGRESS"
   ).length;
 
   const completed = workOrders.filter(
-    (w) => w.status === "Completed"
+    (w) => w.status === "COMPLETED"
   ).length;
 
   const data = [

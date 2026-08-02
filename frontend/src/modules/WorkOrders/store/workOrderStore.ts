@@ -26,66 +26,64 @@ type Store = {
   ) => WorkOrder | undefined;
 };
 
-export const useWorkOrderStore =
-  create<Store>((set, get) => ({
-    workOrders: [],
+export const useWorkOrderStore = create<Store>((set, get) => ({
+  workOrders: [],
 
-    loadWorkOrders: async () => {
-      const data =
-        await workOrderService.getAll();
+  loadWorkOrders: async () => {
+    try {
+      const data = await workOrderService.getAll();
 
       set({
         workOrders: data,
       });
-    },
+    } catch (error) {
+      console.error("Failed to load work orders:", error);
+    }
+  },
 
-    addWorkOrder: async (workOrder) => {
-      const created =
-        await workOrderService.create(
-          workOrder
-        );
-
-      set((state) => ({
-        workOrders: [
-          ...state.workOrders,
-          created,
-        ],
-      }));
-    },
-
-    updateWorkOrder: async (
-      id,
-      workOrder
-    ) => {
-      const updated =
-        await workOrderService.update(
-          id,
-          workOrder
-        );
+  addWorkOrder: async (workOrder) => {
+    try {
+      const created = await workOrderService.create(workOrder);
 
       set((state) => ({
-        workOrders:
-          state.workOrders.map((item) =>
-            item.id === id
-              ? updated
-              : item
-          ),
+        workOrders: [...state.workOrders, created],
       }));
-    },
+    } catch (error) {
+      console.error("Failed to create work order:", error);
+      throw error;
+    }
+  },
 
-    deleteWorkOrder: async (id) => {
+  updateWorkOrder: async (id, workOrder) => {
+    try {
+      const updated = await workOrderService.update(id, workOrder);
+
+      set((state) => ({
+        workOrders: state.workOrders.map((item) =>
+          item.id === updated.id ? updated : item
+        ),
+      }));
+    } catch (error) {
+      console.error("Failed to update work order:", error);
+      throw error;
+    }
+  },
+
+  deleteWorkOrder: async (id) => {
+    try {
       await workOrderService.delete(id);
 
       set((state) => ({
-        workOrders:
-          state.workOrders.filter(
-            (item) => item.id !== id
-          ),
+        workOrders: state.workOrders.filter(
+          (item) => item.id !== id
+        ),
       }));
-    },
+    } catch (error) {
+      console.error("Failed to delete work order:", error);
+      throw error;
+    }
+  },
 
-    getWorkOrderById: (id) =>
-      get().workOrders.find(
-        (item) => item.id === id
-      ),
-  }));
+  getWorkOrderById: (id) =>
+    get().workOrders.find((item) => item.id === id),
+}));

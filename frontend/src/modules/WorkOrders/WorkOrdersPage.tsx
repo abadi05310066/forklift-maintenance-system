@@ -34,13 +34,12 @@ const WorkOrdersPage = () => {
   const filteredWorkOrders = useMemo(() => {
     return workOrders.filter((item) => {
       const matchSearch =
-        item.workOrderNo
-          .toLowerCase()
-          .includes(search.toLowerCase()) ||
-        item.title
-          .toLowerCase()
-          .includes(search.toLowerCase());
-
+  (item.workOrderNo ?? "")
+    .toLowerCase()
+    .includes(search.toLowerCase()) ||
+  (item.title ?? "")
+    .toLowerCase()
+    .includes(search.toLowerCase());
       const matchStatus =
         status === "" || item.status === status;
 
@@ -85,9 +84,13 @@ const WorkOrdersPage = () => {
         open={open}
         onClose={() => setOpen(false)}
         onSave={async (workOrder) => {
-          await addWorkOrder(workOrder);
-          setOpen(false);
-        }}
+  try {
+    await addWorkOrder(workOrder);
+    setOpen(false);
+  } catch (error) {
+    console.error(error);
+  }
+}}
       />
     </Box>
   );
