@@ -1,12 +1,25 @@
 import { Box } from "@mui/material";
 
+import type { AppLanguage } from "../../theme/theme";
+
 import LoginBackground from "./components/LoginBackground";
 import LoginLayout from "./components/LoginLayout";
 import LoginBrand from "./components/LoginBrand";
 import LoginForm from "./components/LoginForm";
 import LoginFooter from "./components/LoginFooter";
 
-export default function LoginPage() {
+type LoginPageProps = {
+  language: AppLanguage;
+  onLogin: (
+    username: string,
+    password: string
+  ) => Promise<void>;
+};
+
+export default function LoginPage({
+  language,
+  onLogin,
+}: LoginPageProps) {
   return (
     <>
       <LoginBackground />
@@ -20,7 +33,10 @@ export default function LoginPage() {
         <LoginLayout>
           <LoginBrand />
 
-          <LoginForm />
+          <LoginForm
+            language={language}
+            onLogin={onLogin}
+          />
 
           <LoginFooter />
         </LoginLayout>

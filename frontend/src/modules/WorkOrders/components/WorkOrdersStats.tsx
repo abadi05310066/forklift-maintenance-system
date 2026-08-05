@@ -48,6 +48,7 @@ const WorkOrdersStats = () => {
         />
       ),
     },
+   
     {
       title: "مكتملة",
       value: workOrders.filter(
@@ -64,12 +65,10 @@ const WorkOrdersStats = () => {
       title: "إجمالي التكلفة",
       value:
   workOrders
-    .reduce(
-      (sum, w) =>
-        sum +
-        (w.actualCost ?? w.estimatedCost ?? 0),
-      0
-    )
+  .reduce(
+    (sum, w) => sum + w.totalCost,
+    0
+  )
     .toLocaleString("en-US") + " ريال",
       icon: (
         <PaymentsIcon
@@ -91,7 +90,7 @@ const WorkOrdersStats = () => {
           item
           xs={12}
           sm={6}
-          md={2.4 as any}
+          md={2}
           key={item.title}
         >
           <Paper

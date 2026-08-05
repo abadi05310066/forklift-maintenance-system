@@ -5,7 +5,7 @@ import {
   Divider,
   Stack,
   Typography,
-  useTheme,
+  
 } from "@mui/material";
 import type { ReactNode } from "react";
 import type { SxProps, Theme } from "@mui/material";
@@ -24,16 +24,16 @@ export default function SectionCard({
   subtitle,
   action,
   children,
-  sx,
+  
   contentSx,
 }: SectionCardProps) {
-  const theme = useTheme();
+  
 
   return (
     <Card
       elevation={0}
       sx={{
-  borderRadius: 6,
+  borderRadius: 4,
   border: "1px solid #E7EBF3",
   background: "#FCFCFD",
   boxShadow: "0 12px 30px rgba(15,23,42,.06)",

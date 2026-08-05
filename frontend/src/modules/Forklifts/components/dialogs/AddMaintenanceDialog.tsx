@@ -12,11 +12,12 @@ import {
   TextField,
 } from "@mui/material";
 
-import { useForkliftStore } from "../store/forkliftStore";
+import { useForkliftStore } from "../../store/forkliftStore";
+
 import type {
   MaintenanceRecord,
   MaintenanceType,
-} from "../types/maintenance";
+} from "../../types/maintenance";
 
 type Props = {
   open: boolean;

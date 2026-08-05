@@ -11,6 +11,7 @@ import { useLocation } from "react-router-dom";
 import Header from "../components/layout/Header/Header";
 import Sidebar from "../components/layout/Sidebar/Sidebar";
 import type { AppLanguage } from "../theme/theme";
+import PaintTexture from "../assets/images/paint-texture.png";
 
 type MainLayoutProps = {
   children: ReactNode;
@@ -48,36 +49,50 @@ export default function MainLayout({
         display: "flex",
         minHeight: "100vh",
         overflow: "hidden",
-        background: `
-linear-gradient(
-180deg,
-#F3F5FA 0%,
-#EEF2F8 45%,
-#F8FAFD 100%
-),
+        position: "relative",
 
-radial-gradient(
-circle at top right,
-rgba(91,33,182,.08),
-transparent 30%
-),
+        background: "#F6F8FD",
 
-radial-gradient(
-circle at bottom left,
-rgba(249,115,22,.08),
-transparent 35%
-)
-`,
-backgroundAttachment: "fixed",
+        backgroundAttachment: "fixed",
       }}
     >
+      {/* Paint Texture */}
+      <Box
+  sx={{
+    position: "absolute",
+    inset: 0,
+
+    backgroundImage: `url(${PaintTexture})`,
+
+    backgroundRepeat: "no-repeat",
+
+    backgroundPosition: "center",
+
+    backgroundSize: "cover",
+
+    opacity: .30,
+
+    filter:
+      "contrast(1.15) saturate(1.2)",
+
+    pointerEvents: "none",
+
+    zIndex: 0,
+  }}
+
+/>
+
       {!isMobile && (
         <Box
           sx={{
             width: drawerWidth,
             flexShrink: 0,
             p: 2,
+
             display: "flex",
+
+            position: "relative",
+            zIndex: 1,
           }}
         >
           <Sidebar
@@ -89,8 +104,7 @@ backgroundAttachment: "fixed",
           />
         </Box>
       )}
-
-      {isMobile && (
+            {isMobile && (
         <Drawer
           open={mobileOpen}
           onClose={handleDrawerToggle}
@@ -134,11 +148,17 @@ backgroundAttachment: "fixed",
         sx={{
           flex: 1,
           minWidth: 0,
+
           display: "flex",
           flexDirection: "column",
+
           overflow: "hidden",
+
+          position: "relative",
+          zIndex: 1,
         }}
-      >        <Header
+      >
+        <Header
           language={language}
           setLanguage={setLanguage}
           onMenuClick={handleDrawerToggle}
@@ -156,14 +176,16 @@ backgroundAttachment: "fixed",
           sx={{
             flex: 1,
             overflow: "auto",
+
             px: {
               xs: 2,
               md: 4,
               lg: 5,
             },
+
             py: {
-              xs: 2,
-              md: 3,
+              xs: 1,
+              md: 1.5,
             },
 
             "&::-webkit-scrollbar": {
@@ -184,12 +206,14 @@ backgroundAttachment: "fixed",
           <Box
             sx={{
               width: "100%",
-              maxWidth: 1700,
+              maxWidth: 1750,
+
               mx: "auto",
 
               display: "flex",
               flexDirection: "column",
-              gap: 3,
+
+              gap: 2,
 
               animation: "fadeWorkspace .35s ease",
 

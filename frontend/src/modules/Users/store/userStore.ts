@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { users as mockUsers } from "../mock/users";
+import { users as mockUsers } from "../data/mockUsers";
 import type { User } from "../types/user";
 
 interface UserStore {

@@ -15,10 +15,13 @@ export interface WorkOrder {
 
   workOrderNo: string;
 
+  // الرافعة
   forkliftId: number;
 
+  // الفني المسؤول
   assignedToId?: number | null;
 
+  // البيانات الأساسية
   title: string;
 
   description?: string;
@@ -27,12 +30,23 @@ export interface WorkOrder {
 
   status: WorkOrderStatus;
 
-  // تفاصيل الصيانة
+  // نوع الصيانة
+  maintenanceType?:
+    | "Repair"
+    | "Periodic"
+    | "Emergency";
+
+  // تفاصيل العطل
   failureReason?: string;
 
   actionTaken?: string;
 
+  notes?: string;
+
+  // ساعات التشغيل
   hoursReading?: number;
+
+  laborHours?: number;
 
   // التكاليف
   laborCost: number;
@@ -44,6 +58,11 @@ export interface WorkOrder {
   actualCost: number;
 
   totalCost: number;
+
+  // المرفقات
+  photos?: string[];
+
+  documents?: string[];
 
   // الوقت
   openedAt: string;

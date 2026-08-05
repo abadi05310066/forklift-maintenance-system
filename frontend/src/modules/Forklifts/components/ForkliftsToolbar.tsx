@@ -11,7 +11,8 @@ import {
 import AddIcon from "@mui/icons-material/Add";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import { useNavigate } from "react-router-dom";
-
+import { useAuthStore } from "../../../store/authStore";
+import { Permissions } from "../../../types/permissions";
 type Props = {
   search: string;
   setSearch: (value: string) => void;
@@ -22,7 +23,13 @@ const ForkliftsToolbar = ({
   setSearch,
 }: Props) => {
   const navigate = useNavigate();
+const hasPermission = useAuthStore(
+  (state) => state.hasPermission
+);
 
+const canAddForklift = hasPermission(
+  Permissions.ADD_FORKLIFT
+);
   return (
     <Stack
       direction={{ xs: "column", lg: "row" }}
@@ -104,17 +111,19 @@ const ForkliftsToolbar = ({
           إعادة تعيين
         </Button>
 
-        <Box>
-          <Button
-            variant="contained"
-            startIcon={<AddIcon />}
-            onClick={() =>
-              navigate("/forklifts/add")
-            }
-          >
-            إضافة رافعة
-          </Button>
-        </Box>
+        {canAddForklift && (
+  <Box>
+    <Button
+      variant="contained"
+      startIcon={<AddIcon />}
+      onClick={() =>
+        navigate("/forklifts/add")
+      }
+    >
+      إضافة رافعة
+    </Button>
+  </Box>
+)}
       </Stack>
     </Stack>
   );

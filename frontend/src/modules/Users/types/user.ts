@@ -11,15 +11,34 @@ export type UserStatus =
 
 export interface User {
   id: number;
+
   employeeNo: string;
+
   username: string;
+
   fullName: string;
+
   email: string;
+
   phone: string;
-  role: UserRole;
-  status: UserStatus;
+
   avatar?: string;
+
+  role: UserRole;
+
+  permissions: string[];
+
+  status: UserStatus;
+
+  department?: string;
+
+  jobTitle?: string;
+
+  notes?: string;
+
   lastLogin?: Date | null;
+
   createdAt: Date;
+
   updatedAt: Date;
 }

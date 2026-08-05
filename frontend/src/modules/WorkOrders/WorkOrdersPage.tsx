@@ -7,7 +7,8 @@ import WorkOrdersTable from "./components/WorkOrdersTable";
 import AddWorkOrderDialog from "./components/AddWorkOrderDialog";
 import WorkOrdersStats from "./components/WorkOrdersStats";
 import { useWorkOrderStore } from "./store/workOrderStore";
-
+import { useAuthStore } from "../../store/authStore";
+import { Permissions } from "../../types/permissions";
 const WorkOrdersPage = () => {
   const [open, setOpen] = useState(false);
 
@@ -26,7 +27,13 @@ const WorkOrdersPage = () => {
   const workOrders = useWorkOrderStore(
     (state) => state.workOrders
   );
+const hasPermission = useAuthStore(
+  (state) => state.hasPermission
+);
 
+const canCreateWorkOrder = hasPermission(
+  Permissions.CREATE_WORK_ORDER
+);
   useEffect(() => {
     loadWorkOrders();
   }, [loadWorkOrders]);
@@ -67,14 +74,19 @@ const WorkOrdersPage = () => {
       <WorkOrdersStats />
 
       <WorkOrdersToolbar
-        search={search}
-        onSearchChange={setSearch}
-        status={status}
-        onStatusChange={setStatus}
-        priority={priority}
-        onPriorityChange={setPriority}
-        onAdd={() => setOpen(true)}
-      />
+  search={search}
+  onSearchChange={setSearch}
+  status={status}
+  onStatusChange={setStatus}
+  priority={priority}
+  onPriorityChange={setPriority}
+  onAdd={() => {
+    if (canCreateWorkOrder) {
+      setOpen(true);
+    }
+  }}
+  canCreate={canCreateWorkOrder}
+/>
 
       <WorkOrdersTable
         workOrders={filteredWorkOrders}

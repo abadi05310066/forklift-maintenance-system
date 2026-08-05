@@ -3,12 +3,19 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
 
+import PermissionRoute from "../components/auth/PermissionRoute";
+
+import { Permissions } from "../types/permissions";
+
 import DashboardPage from "../modules/Dashboard/DashboardPage";
 import MaintenanceListPage from "../modules/Maintenance/pages/MaintenanceListPage";
+
 import ForkliftsPage from "../modules/Forklifts/ForkliftsPage";
 import AddForkliftPage from "../modules/Forklifts/AddForkliftPage";
 import ForkliftDetailsPage from "../modules/Forklifts/ForkliftDetailsPage";
+
 import UsersPage from "../modules/Users/UsersPage";
+
 import WorkOrdersPage from "../modules/WorkOrders/WorkOrdersPage";
 import WorkOrderDetailsPage from "../modules/WorkOrders/WorkOrderDetailsPage";
 
@@ -41,17 +48,17 @@ const AppRoutes = ({
   onLogout,
 }: AppRoutesProps) => {
   const Protected = (page: ReactNode) =>
-  isAuthenticated ? (
-    <MainLayout
-      language={language}
-      setLanguage={setLanguage}
-      onLogout={onLogout}
-    >
-      {page}
-    </MainLayout>
-  ) : (
-    <Navigate to="/login" replace />
-  );
+    isAuthenticated ? (
+      <MainLayout
+        language={language}
+        setLanguage={setLanguage}
+        onLogout={onLogout}
+      >
+        {page}
+      </MainLayout>
+    ) : (
+      <Navigate to="/login" replace />
+    );
 
   return (
     <Routes>
@@ -89,53 +96,121 @@ const AppRoutes = ({
           <DashboardPage language={language} />
         )}
       />
-<Route
-  path="/users"
-  element={Protected(<UsersPage />)}
-/>
+
+      <Route
+        path="/users"
+        element={Protected(
+          <PermissionRoute
+            permission={Permissions.VIEW_USERS}
+          >
+            <UsersPage />
+          </PermissionRoute>
+        )}
+      />
+
       <Route
         path="/forklifts"
-        element={Protected(<ForkliftsPage />)}
+        element={Protected(
+          <PermissionRoute
+            permission={
+              Permissions.VIEW_FORKLIFTS
+            }
+          >
+            <ForkliftsPage />
+          </PermissionRoute>
+        )}
       />
 
       <Route
         path="/forklifts/add"
-        element={Protected(<AddForkliftPage />)}
+        element={Protected(
+          <PermissionRoute
+            permission={
+              Permissions.ADD_FORKLIFT
+            }
+          >
+            <AddForkliftPage />
+          </PermissionRoute>
+        )}
       />
 
       <Route
         path="/forklifts/:id"
         element={Protected(
-          <ForkliftDetailsPage />
+          <PermissionRoute
+            permission={
+              Permissions.VIEW_FORKLIFTS
+            }
+          >
+            <ForkliftDetailsPage />
+          </PermissionRoute>
+        )}
+      />
+
+      <Route
+        path="/maintenance"
+        element={Protected(
+          <PermissionRoute
+            permission={
+              Permissions.VIEW_MAINTENANCE
+            }
+          >
+            <MaintenanceListPage />
+          </PermissionRoute>
         )}
       />
 
       <Route
         path="/workorders"
-        element={Protected(<WorkOrdersPage />)}
+        element={Protected(
+          <PermissionRoute
+            permission={
+              Permissions.VIEW_WORK_ORDERS
+            }
+          >
+            <WorkOrdersPage />
+          </PermissionRoute>
+        )}
       />
 
       <Route
         path="/workorders/:id"
         element={Protected(
-          <WorkOrderDetailsPage />
+          <PermissionRoute
+            permission={
+              Permissions.VIEW_WORK_ORDERS
+            }
+          >
+            <WorkOrderDetailsPage />
+          </PermissionRoute>
         )}
       />
-<Route
-  path="/maintenance"
-  element={Protected(<MaintenanceListPage />)}
-/>
+
       <Route
         path="/preventive-maintenance"
         element={Protected(
-  <PreventiveMaintenancePage language={language} />
-)}
+          <PermissionRoute
+            permission={
+              Permissions.VIEW_MAINTENANCE
+            }
+          >
+            <PreventiveMaintenancePage
+              language={language}
+            />
+          </PermissionRoute>
+        )}
       />
 
       <Route
         path="/preventive-maintenance/:id"
         element={Protected(
-          <MaintenancePlanDetailsPage />
+          <PermissionRoute
+            permission={
+              Permissions.VIEW_MAINTENANCE
+            }
+          >
+            <MaintenancePlanDetailsPage />
+          </PermissionRoute>
         )}
       />
 

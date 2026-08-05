@@ -10,6 +10,8 @@ import ConstructionRoundedIcon from "@mui/icons-material/ConstructionRounded";
 import ScheduleRoundedIcon from "@mui/icons-material/ScheduleRounded";
 
 import type { SvgIconComponent } from "@mui/icons-material";
+import type { Permission } from "../../../types/permissions";
+import { Permissions } from "../../../types/permissions";
 
 export type NavigationLabel = {
   ar: string;
@@ -21,6 +23,9 @@ export type NavigationItem = {
   label: NavigationLabel;
   icon: SvgIconComponent;
   path?: string;
+
+  permission?: Permission;
+
   children?: NavigationItem[];
 };
 
@@ -33,6 +38,7 @@ export const navigation: NavigationItem[] = [
     },
     icon: DashboardRoundedIcon,
     path: "/dashboard",
+    permission: Permissions.VIEW_DASHBOARD,
   },
 
   {
@@ -42,6 +48,7 @@ export const navigation: NavigationItem[] = [
       en: "Forklifts",
     },
     icon: PrecisionManufacturingRoundedIcon,
+    permission: Permissions.VIEW_FORKLIFTS,
 
     children: [
       {
@@ -52,6 +59,7 @@ export const navigation: NavigationItem[] = [
         },
         icon: PrecisionManufacturingRoundedIcon,
         path: "/forklifts",
+        permission: Permissions.VIEW_FORKLIFTS,
       },
     ],
   },
@@ -63,6 +71,7 @@ export const navigation: NavigationItem[] = [
       en: "Maintenance",
     },
     icon: BuildCircleRoundedIcon,
+    permission: Permissions.VIEW_MAINTENANCE,
 
     children: [
       {
@@ -73,6 +82,7 @@ export const navigation: NavigationItem[] = [
         },
         icon: AssignmentRoundedIcon,
         path: "/workorders",
+        permission: Permissions.VIEW_WORK_ORDERS,
       },
 
       {
@@ -83,6 +93,7 @@ export const navigation: NavigationItem[] = [
         },
         icon: ScheduleRoundedIcon,
         path: "/preventive-maintenance",
+        permission: Permissions.VIEW_MAINTENANCE,
       },
     ],
   },
@@ -104,6 +115,7 @@ export const navigation: NavigationItem[] = [
     },
     icon: AssessmentRoundedIcon,
     path: "/reports",
+    permission: Permissions.VIEW_REPORTS,
   },
 
   {
@@ -113,6 +125,7 @@ export const navigation: NavigationItem[] = [
       en: "Settings",
     },
     icon: SettingsRoundedIcon,
+    permission: Permissions.VIEW_SETTINGS,
 
     children: [
       {
@@ -123,6 +136,7 @@ export const navigation: NavigationItem[] = [
         },
         icon: PeopleRoundedIcon,
         path: "/users",
+        permission: Permissions.VIEW_USERS,
       },
 
       {
@@ -132,6 +146,7 @@ export const navigation: NavigationItem[] = [
           en: "Roles",
         },
         icon: ConstructionRoundedIcon,
+        permission: Permissions.VIEW_SETTINGS,
       },
     ],
   },

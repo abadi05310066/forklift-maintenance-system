@@ -6,7 +6,6 @@ import {
   InputBase,
   Paper,
   Toolbar,
-  Typography,
   useMediaQuery,
   useTheme,
 } from "@mui/material";
@@ -19,7 +18,7 @@ import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import LanguageSwitcher from "../../LanguageSwitcher";
 import type { AppLanguage } from "../../../theme/theme";
 
-import logo from "../../../assets/logo/logo.png";
+const drawerWidth = 290;
 
 type HeaderProps = {
   title: string;
@@ -36,17 +35,28 @@ const Header = ({
   onLogout,
 }: HeaderProps) => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+
+  const isMobile = useMediaQuery(
+    theme.breakpoints.down("lg")
+  );
 
   return (
     <AppBar
       position="fixed"
       elevation={0}
       sx={{
-        bgcolor: "#FFFFFF",
-        borderBottom: "1px solid #E5E7EB",
+        bgcolor: "rgba(255,255,255,.75)",
+        backdropFilter: "blur(18px)",
+        borderBottom: "1px solid rgba(226,232,240,.7)",
         color: "#111827",
         zIndex: 1201,
+
+        ...(isMobile
+  ? {}
+  : {
+      width: `calc(100% - ${drawerWidth}px)`,
+      marginInlineStart: `${drawerWidth}px`,
+    }),
       }}
     >
       <Toolbar
@@ -55,15 +65,15 @@ const Header = ({
             xs: 64,
             md: 72,
           },
-          display: "flex",
-          gap: {
-            xs: 1,
-            md: 2,
-          },
+
           px: {
-            xs: 2,
-            md: 3,
+            xs: 3,
+            md: 4,
           },
+
+          display: "flex",
+          alignItems: "center",
+          gap: 2,
         }}
       >
         {/* Mobile Menu */}
@@ -79,131 +89,149 @@ const Header = ({
           <MenuRoundedIcon />
         </IconButton>
 
-        {/* Logo + Factory Name */}
+        {/* Search Area */}
+        <Box
+          sx={{
+            flex: 1,
+            display: "flex",
+          }}
+        >
+          <Paper
+            elevation={0}
+            sx={{
+              display: {
+                xs: "none",
+                md: "flex",
+              },
+
+              width: 620,
+
+              alignItems: "center",
+
+              px: 2.5,
+
+              height: 48,
+
+              borderRadius: "999px",
+
+              bgcolor: "#F8FAFC",
+
+              border: "1px solid #E2E8F0",
+
+              transition: ".25s",
+
+              "&:hover": {
+                borderColor: "#A855F7",
+                boxShadow:
+                  "0 6px 18px rgba(124,58,237,.10)",
+              },
+
+              "&:focus-within": {
+                borderColor: "#7C3AED",
+                boxShadow:
+                  "0 0 0 4px rgba(124,58,237,.12)",
+              },
+            }}
+          >
+            <SearchRoundedIcon
+              sx={{
+                color: "#94A3B8",
+                fontSize: 22,
+                mr: 1.5,
+              }}
+            />
+
+            <InputBase
+              placeholder={
+                language === "ar"
+                  ? "ابحث عن رافعة، أمر عمل، مستخدم..."
+                  : "Search forklifts, work orders..."
+              }
+              sx={{
+                flex: 1,
+
+                fontSize: 15,
+
+                "& input::placeholder": {
+                  opacity: 1,
+                  color: "#94A3B8",
+                },
+              }}
+            />
+
+            <Box
+              sx={{
+                px: 1.3,
+                py: .45,
+
+                borderRadius: 2,
+
+                bgcolor: "#EEF2FF",
+
+                color: "#6366F1",
+
+                fontWeight: 700,
+
+                fontSize: 11,
+
+                letterSpacing: .5,
+              }}
+            >
+              Ctrl + K
+            </Box>
+          </Paper>
+        </Box>
+
+        {/* Right Actions */}
         <Box
           sx={{
             display: "flex",
             alignItems: "center",
-            gap: 2,
-            flex: 1,
-            overflow: "hidden",
+            gap: 1.2,
+            flexShrink: 0,
           }}
         >
-          <Box
-            component="img"
-            src={logo}
-            alt="Oscar Paints"
-            sx={{
-              width: 52,
-              height: 52,
-              objectFit: "contain",
-              filter: "drop-shadow(0 6px 14px rgba(0,0,0,.18))",
-              userSelect: "none",
-            }}
+          <LanguageSwitcher
+            language={language}
+            onChange={setLanguage}
           />
 
-          <Box sx={{ overflow: "hidden" }}>
-            <Typography
-              noWrap
-              sx={{
-                fontWeight: 700,
-                fontSize: {
-                  xs: 18,
-                  md: 21,
-                },
-                lineHeight: 1.15,
-              }}
-            >
-              مصنع دهانات أوسكار
-            </Typography>
+          {!isMobile && (
+            <IconButton>
+              <NotificationsNoneRoundedIcon />
+            </IconButton>
+          )}
 
-            <Typography
-              noWrap
+          <Avatar
+            sx={{
+              bgcolor: "primary.main",
+
+              width: 40,
+              height: 40,
+
+              fontWeight: 700,
+            }}
+          >
+            OA
+          </Avatar>
+
+          {!isMobile && (
+            <IconButton
+              onClick={onLogout}
               sx={{
                 color: "#64748B",
-                fontSize: 13,
-                letterSpacing: 1.2,
+
+                "&:hover": {
+                  color: "#DC2626",
+                  bgcolor:
+                    "rgba(220,38,38,.08)",
+                },
               }}
             >
-              OSCAR PAINTS FACTORY
-            </Typography>
-          </Box>
+              <LogoutRoundedIcon />
+            </IconButton>
+          )}
         </Box>
-
-        {/* Search */}
-        <Paper
-          elevation={0}
-          sx={{
-            display: {
-              xs: "none",
-              md: "flex",
-            },
-            flex: 1,
-            maxWidth: 500,
-            alignItems: "center",
-            px: 2,
-            height: 46,
-            borderRadius: 3,
-            bgcolor: "#F5F7FA",
-            border: "1px solid",
-            borderColor: "divider",
-          }}
-        >
-          <SearchRoundedIcon
-            sx={{
-              color: "#94A3B8",
-            }}
-          />
-
-          <InputBase
-            placeholder={language === "en" ? "Search..." : "بحث..."}
-            sx={{
-              ml: 1,
-              flex: 1,
-            }}
-          />
-        </Paper>
-
-        {/* Language */}
-        <LanguageSwitcher
-          language={language}
-          onChange={setLanguage}
-        />
-
-        {/* Notifications */}
-        {!isMobile && (
-          <IconButton>
-            <NotificationsNoneRoundedIcon />
-          </IconButton>
-        )}
-
-        {/* User */}
-        <Avatar
-          sx={{
-            bgcolor: "primary.main",
-            width: {
-              xs: 36,
-              md: 40,
-            },
-            height: {
-              xs: 36,
-              md: 40,
-            },
-            fontWeight: 700,
-          }}
-        >
-          OA
-        </Avatar>
-
-        {/* Logout */}
-        {!isMobile && (
-          <IconButton
-            color="error"
-            onClick={onLogout}
-          >
-            <LogoutRoundedIcon />
-          </IconButton>
-        )}
       </Toolbar>
     </AppBar>
   );

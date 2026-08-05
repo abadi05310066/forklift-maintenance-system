@@ -16,7 +16,8 @@ import type {
   GridRenderCellParams,
 } from "@mui/x-data-grid";
 import { useNavigate } from "react-router-dom";
-
+import { useAuthStore } from "../../../store/authStore";
+import { Permissions } from "../../../types/permissions";
 import { useForkliftStore } from "../store/forkliftStore";
 import type { Forklift } from "../types/forklift";
 
@@ -30,7 +31,13 @@ const ForkliftsTable = ({ forklifts }: Props) => {
   const deleteForklift = useForkliftStore(
     (state) => state.deleteForklift
   );
+const hasPermission = useAuthStore(
+  (state) => state.hasPermission
+);
 
+const canDelete = hasPermission(
+  Permissions.DELETE_FORKLIFT
+);
   const columns: GridColDef[] = [
     {
       field: "image",
@@ -177,32 +184,30 @@ const ForkliftsTable = ({ forklifts }: Props) => {
             فتح
           </Button>
 
-          <Button
-  size="small"
-  color="error"
-  variant="outlined"
-  startIcon={<DeleteIcon />}
-  onClick={async () => {
-    if (
-      !window.confirm(
-        "هل تريد حذف هذه الرافعة؟"
-      )
-    ) {
-      return;
-    }
+         {canDelete && (
+  <Button
+    size="small"
+    color="error"
+    variant="outlined"
+    startIcon={<DeleteIcon />}
+    onClick={async () => {
+      if (!window.confirm("هل تريد حذف هذه الرافعة؟")) {
+        return;
+      }
 
-    try {
-      await deleteForklift(params.row.id);
-    } catch (error: any) {
-      alert(
-        error.response?.data?.message ??
-          "حدث خطأ أثناء حذف الرافعة."
-      );
-    }
-  }}
->
-  حذف
-</Button>
+      try {
+        await deleteForklift(params.row.id);
+      } catch (error: any) {
+        alert(
+          error.response?.data?.message ??
+            "حدث خطأ أثناء حذف الرافعة."
+        );
+      }
+    }}
+  >
+    حذف
+  </Button>
+)}
         </Stack>
       ),
     },

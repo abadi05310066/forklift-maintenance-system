@@ -25,40 +25,50 @@ export default function SidebarItem({
       selected={active}
       onClick={onClick}
       sx={{
-        minHeight: 52,
-        mb: 0.75,
-        px: 2,
+        minHeight: 54,
+
+        mb: 1,
+
+        px: 2.2,
+
         borderRadius: 3,
+
         position: "relative",
-        transition: "all .25s ease",
+
+        color: "rgba(255,255,255,.75)",
+
+        transition: ".30s",
 
         "&:hover": {
-          bgcolor: active ? "primary.50" : "action.hover",
-          transform: "translateX(2px)",
+          bgcolor: "rgba(255,255,255,.08)",
+          color: "#fff",
+          transform: "translateX(4px)",
+
+          "& .MuiListItemIcon-root": {
+            color: "#fff",
+          },
         },
 
         "&.Mui-selected": {
-          bgcolor: "primary.50",
-          color: "primary.main",
+          color: "#fff",
+
+          background:
+            "linear-gradient(90deg,#7C3AED,#5B4BDB)",
+
+          boxShadow:
+            "0 12px 28px rgba(124,58,237,.35)",
 
           "&:hover": {
-            bgcolor: "primary.100",
+            background:
+              "linear-gradient(90deg,#8B5CF6,#6D4AFF)",
           },
 
           "& .MuiListItemIcon-root": {
-            color: "primary.main",
+            color: "#fff",
           },
 
           "&::before": {
-            content: '""',
-            position: "absolute",
-            insetInlineStart: 0,
-            top: "50%",
-            transform: "translateY(-50%)",
-            width: 4,
-            height: 30,
-            borderRadius: 99,
-            bgcolor: "primary.main",
+            display: "none",
           },
         },
       }}
@@ -66,8 +76,12 @@ export default function SidebarItem({
       <ListItemIcon
         sx={{
           minWidth: 42,
-          color: active ? "primary.main" : "text.secondary",
-          transition: "all .25s ease",
+
+          color: active
+            ? "#fff"
+            : "rgba(255,255,255,.60)",
+
+          transition: ".30s",
         }}
       >
         <Icon fontSize="small" />
@@ -79,7 +93,8 @@ export default function SidebarItem({
             noWrap
             sx={{
               fontSize: 14,
-              fontWeight: active ? 700 : 500,
+
+              fontWeight: active ? 700 : 600,
             }}
           >
             {label}
@@ -90,12 +105,16 @@ export default function SidebarItem({
       <ChevronRightRoundedIcon
         sx={{
           fontSize: 18,
-          color: active ? "primary.main" : "transparent",
+
+          color: "#fff",
+
           opacity: active ? 1 : 0,
+
           transform: active
             ? "translateX(0)"
-            : "translateX(-6px)",
-          transition: "all .25s ease",
+            : "translateX(-8px)",
+
+          transition: ".30s",
         }}
       />
     </ListItemButton>

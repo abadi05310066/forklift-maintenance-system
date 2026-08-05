@@ -1,10 +1,10 @@
 import { create } from "zustand";
 
 import { login as loginService } from "../services/auth.service";
+import type { Permission } from "../types/permissions";
+import type { AuthState } from "../types/auth";
 
-import type { AuthState, User } from "../types/auth";
-
-export const useAuthStore = create<AuthState>((set) => ({
+export const useAuthStore = create<AuthState>((set, get) => ({
   isAuthenticated: !!localStorage.getItem("token"),
 
   user: localStorage.getItem("user")
@@ -15,16 +15,26 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   error: null,
 
-  login: async (username: string, password: string) => {
+  login: async (
+    username: string,
+    password: string
+  ) => {
     try {
       set({
         loading: true,
         error: null,
       });
 
-      const response = await loginService(username, password);
+      const response = await loginService(
+        username,
+        password
+      );
 
-      localStorage.setItem("token", response.accessToken);
+      localStorage.setItem(
+        "token",
+        response.accessToken
+      );
+
       localStorage.setItem(
         "user",
         JSON.stringify(response.user)
@@ -63,5 +73,18 @@ export const useAuthStore = create<AuthState>((set) => ({
       loading: false,
       error: null,
     });
+  },
+
+  hasPermission: (permission: Permission) => {
+    const user = get().user;
+
+    if (!user) {
+      return false;
+    }
+
+    return (
+      user.permissions?.includes(permission) ??
+      false
+    );
   },
 }));

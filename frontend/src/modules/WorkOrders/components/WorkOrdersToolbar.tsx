@@ -20,6 +20,8 @@ type Props = {
   onPriorityChange: (value: string) => void;
 
   onAdd: () => void;
+
+  canCreate: boolean;
 };
 
 const WorkOrdersToolbar = ({
@@ -30,6 +32,7 @@ const WorkOrdersToolbar = ({
   priority,
   onPriorityChange,
   onAdd,
+  canCreate,
 }: Props) => {
   return (
     <Stack
@@ -133,17 +136,19 @@ const WorkOrdersToolbar = ({
         </FormControl>
       </Stack>
 
-      <Button
-        variant="contained"
-        startIcon={<AddRoundedIcon />}
-        onClick={onAdd}
-        sx={{
-          minWidth: 210,
-          height: 40,
-        }}
-      >
-        إنشاء أمر صيانة
-      </Button>
+      {canCreate && (
+  <Button
+    variant="contained"
+    startIcon={<AddRoundedIcon />}
+    onClick={onAdd}
+    sx={{
+      minWidth: 210,
+      height: 40,
+    }}
+  >
+    إنشاء أمر صيانة
+  </Button>
+)}
     </Stack>
   );
 };

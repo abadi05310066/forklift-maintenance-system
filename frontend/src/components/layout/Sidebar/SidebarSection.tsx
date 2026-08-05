@@ -78,18 +78,18 @@ export default function SidebarSection({
                   transition: "all .25s ease",
 
                   bgcolor: hasActiveChild
-                    ? "primary.light"
-                    : "transparent",
+  ? "rgba(124,58,237,.18)"
+  : "transparent",
 
                   color: hasActiveChild
-                    ? "primary.contrastText"
-                    : "text.primary",
+  ? "#fff"
+  : "rgba(255,255,255,.75)",
 
                   "&:hover": {
-                    bgcolor: hasActiveChild
-                      ? "primary.main"
-                      : "action.hover",
-                  },
+  bgcolor: hasActiveChild
+    ? "rgba(124,58,237,.30)"
+    : "rgba(255,255,255,.08)",
+},
                 }}
               >
                 <ListItemIcon

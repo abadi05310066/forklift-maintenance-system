@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 
-import type { Forklift } from "../types/forklift";
+import type { Forklift } from "../../types/forklift";
 
 type Props = {
   open: boolean;

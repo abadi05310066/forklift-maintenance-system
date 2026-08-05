@@ -1,10 +1,7 @@
 import { Grid } from "@mui/material";
 
 import SectionCard from "../../../components/common/SectionCard";
-import FleetAvailabilityGauge from "./FleetAvailabilityGauge";
-import MaintenanceCostChart from "./MaintenanceCostChart";
-import MaintenanceTypeChart from "./MaintenanceTypeChart";
-import WorkOrdersChart from "./WorkOrdersChart";
+
 
 import type { AppLanguage } from "../../../theme/theme";
 import type { WorkOrder } from "../../WorkOrders/types/workOrder";
@@ -18,8 +15,7 @@ type AnalyticsSectionProps = {
 
 export default function AnalyticsSection({
   language,
-  workOrders,
-  forklifts,
+  
 }: AnalyticsSectionProps) {
   return (
     <SectionCard
@@ -40,68 +36,19 @@ export default function AnalyticsSection({
   }}
 >
     
-      <Grid container spacing={3}>
-  <Grid item xs={12} xl={8}>
+     <Grid container spacing={3}>
+  <Grid item xs={12}>
     <SectionCard
       title={
         language === "en"
-          ? "Maintenance Cost"
-          : "تكلفة الصيانة"
+          ? "Analytics"
+          : "التحليلات"
       }
     >
-      <MaintenanceCostChart
-        language={language}
-        workOrders={workOrders}
-      />
-    </SectionCard>
-  </Grid>
-
-  <Grid item xs={12} xl={4}>
-    <SectionCard
-      title={
-        language === "en"
-          ? "Fleet Availability"
-          : "جاهزية الأسطول"
-      }
-    >
-      <FleetAvailabilityGauge
-        language={language}
-        forklifts={forklifts}
-      />
-    </SectionCard>
-  </Grid>
-
-  <Grid item xs={12} md={6}>
-    <SectionCard
-      title={
-        language === "en"
-          ? "Work Orders"
-          : "أوامر العمل"
-      }
-    >
-      <WorkOrdersChart
-        language={language}
-        workOrders={workOrders}
-      />
-    </SectionCard>
-  </Grid>
-
-  <Grid item xs={12} md={6}>
-    <SectionCard
-      title={
-        language === "en"
-          ? "Maintenance Status"
-          : "حالة أوامر العمل"
-      }
-    >
-      <MaintenanceTypeChart
-        language={language}
-        workOrders={workOrders}
-      />
+      سيتم إضافة الرسوم البيانية لاحقًا.
     </SectionCard>
   </Grid>
 </Grid>
-          
   
        
     </SectionCard>

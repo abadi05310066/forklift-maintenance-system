@@ -15,19 +15,19 @@ import SectionCard from "../../components/common/SectionCard";
 
 import { useForkliftStore } from "./store/forkliftStore";
 
-import ForkliftHeader from "./components/ForkliftHeader";
+import ForkliftHeader from "./components/details/ForkliftHeader";
+
+import OverviewTab from "./components/details/OverviewTab";
+import SpecificationsTab from "./components/details/SpecificationsTab";
+import MaintenanceTab from "./components/details/MaintenanceTab";
+import WorkOrdersTab from "./components/details/WorkOrdersTab";
+import TimelineTab from "./components/details/TimelineTab";
+import PhotosTab from "./components/details/PhotosTab";
+import DocumentsTab from "./components/details/DocumentsTab";
+import CostsTab from "./components/details/CostsTab";
+
 import ForkliftActionButtons from "./components/ForkliftActionButtons";
-
-import OverviewTab from "./components/OverviewTab";
-import SpecificationsTab from "./components/SpecificationsTab";
-import MaintenanceTab from "./components/MaintenanceTab";
-import WorkOrdersTab from "./components/WorkOrdersTab";
-import CostsTab from "./components/CostsTab";
-import DocumentsTab from "./components/DocumentsTab";
-import PhotosTab from "./components/PhotosTab";
-import TimelineTab from "./components/TimelineTab";
-
-import EditForkliftDialog from "./components/EditForkliftDialog";
+import EditForkliftDialog from "./components/dialogs/EditForkliftDialog";
 
 export default function ForkliftDetailsPage() {
   const navigate = useNavigate();
@@ -88,50 +88,61 @@ export default function ForkliftDetailsPage() {
             <Tab label="المواصفات" />
             <Tab label="الصيانة" />
             <Tab label="أوامر العمل" />
-            <Tab label="التكاليف" />
-            <Tab label="الوثائق" />
-            <Tab label="الصور" />
             <Tab label="السجل الزمني" />
+            <Tab label="الصور" />
+            <Tab label="الوثائق" />
+            <Tab label="التكاليف" />
           </Tabs>
 
           <Divider sx={{ mb: 3 }} />
-                  {tab === 0 && (
-          <OverviewTab forklift={forklift} />
-        )}
 
-        {tab === 1 && (
-          <SpecificationsTab forklift={forklift} />
-        )}
+          {tab === 0 && (
+            <OverviewTab forklift={forklift} />
+          )}
 
-        {tab === 2 && <MaintenanceTab />}
+          {tab === 1 && (
+            <SpecificationsTab forklift={forklift} />
+          )}
 
-        {tab === 3 && <WorkOrdersTab />}
+          {tab === 2 && (
+            <MaintenanceTab />
+          )}
 
-        {tab === 4 && (
-          <CostsTab />
-        )}
+          {tab === 3 && (
+            <WorkOrdersTab />
+          )}
 
-        {tab === 5 && <DocumentsTab />}
+          {tab === 4 && (
+            <TimelineTab />
+          )}
 
-        {tab === 6 && <PhotosTab />}
+          {tab === 5 && (
+            <PhotosTab />
+          )}
 
-        {tab === 7 && <TimelineTab />}
-      </SectionCard>
+          {tab === 6 && (
+            <DocumentsTab />
+          )}
 
-      <EditForkliftDialog
-        open={editOpen}
-        forklift={forklift}
-        onClose={() => setEditOpen(false)}
-        onSave={async (updatedForklift) => {
-          await updateForklift(
-            forklift.id,
-            updatedForklift
-          );
+          {tab === 7 && (
+            <CostsTab />
+          )}
+        </SectionCard>
 
-          setEditOpen(false);
-        }}
-      />
-    </Stack>
-  </PageContainer>
-);
+        <EditForkliftDialog
+          open={editOpen}
+          forklift={forklift}
+          onClose={() => setEditOpen(false)}
+          onSave={async (updatedForklift) => {
+            await updateForklift(
+              forklift.id,
+              updatedForklift
+            );
+
+            setEditOpen(false);
+          }}
+        />
+      </Stack>
+    </PageContainer>
+  );
 }
